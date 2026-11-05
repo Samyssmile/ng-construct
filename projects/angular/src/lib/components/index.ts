@@ -6,6 +6,7 @@ export * from './app-shell-v2';
 export * from './avatar';
 export * from './button';
 export * from './input';
+export * from './number-input';
 export * from './select';
 export * from './textarea';
 export * from './checkbox';
@@ -47,6 +48,8 @@ export * from './divider';
 export * from './field';
 export * from './table';
 export * from './tree';
+export * from './stepper';
+export * from './bottom-nav';
 
 // Charts
 export * from './chart';

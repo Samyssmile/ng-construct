@@ -15,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { AF_AUTOCOMPLETE_I18N } from './autocomplete.i18n';
 
 /**
  * A single suggestion rendered by {@link AfAutocompleteComponent}.
@@ -579,6 +580,9 @@ interface DisplayGroup {
   ],
 })
 export class AfAutocompleteComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_AUTOCOMPLETE_I18N);
+
   private static nextId = 0;
 
   /** Field label rendered above the input. */
@@ -606,9 +610,9 @@ export class AfAutocompleteComponent {
   /** Minimum trimmed query length before the listbox opens. */
   readonly minChars = input(1);
   /** Text shown when a query is present but no options match. */
-  readonly emptyText = input('No results found');
+  readonly emptyText = input(this.i18n.noResults);
   /** Text shown in the loading row. */
-  readonly loadingText = input('Searching…');
+  readonly loadingText = input(this.i18n.loading);
   /** Whether re-focusing the input re-opens the listbox. */
   readonly openOnFocus = input(true, { transform: booleanAttribute });
   /**
@@ -625,7 +629,7 @@ export class AfAutocompleteComponent {
   /** Render the trailing clear (×) button when the query is non-empty. */
   readonly showClear = input(true, { transform: booleanAttribute });
   /** Accessible label for the clear button. */
-  readonly clearAriaLabel = input('Clear search');
+  readonly clearAriaLabel = input(this.i18n.clear);
   /** Maps a group key to its display heading; falls back to the key itself. */
   readonly groupLabels = input<Record<string, string>>({});
   /** Explicit group ordering by key; unlisted keys keep first-seen order. */

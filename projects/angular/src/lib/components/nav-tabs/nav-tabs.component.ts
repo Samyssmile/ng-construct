@@ -1,10 +1,6 @@
-import {
-  Component,
-  ChangeDetectionStrategy,
-  input,
-  computed,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AF_NAV_TABS_I18N } from './nav-tabs.i18n';
 
 export interface AfNavTab {
   /** Unique identifier for the tab. */
@@ -47,10 +43,7 @@ export type AfNavTabsSize = 'sm' | 'md' | 'lg';
         @for (tab of tabs(); track tab.id) {
           <li>
             @if (tab.disabled) {
-              <span
-                class="ct-tabs__trigger"
-                aria-disabled="true"
-                [attr.id]="'nav-tab-' + tab.id">
+              <span class="ct-tabs__trigger" aria-disabled="true" [attr.id]="'nav-tab-' + tab.id">
                 {{ tab.label }}
               </span>
             } @else {
@@ -61,7 +54,8 @@ export type AfNavTabsSize = 'sm' | 'md' | 'lg';
                 ariaCurrentWhenActive="page"
                 #rla="routerLinkActive"
                 [attr.data-state]="rla.isActive ? 'active' : null"
-                [attr.id]="'nav-tab-' + tab.id">
+                [attr.id]="'nav-tab-' + tab.id"
+              >
                 {{ tab.label }}
               </a>
             }
@@ -70,30 +64,35 @@ export type AfNavTabsSize = 'sm' | 'md' | 'lg';
       </ul>
     </nav>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
+  styles: [
+    `
+      :host {
+        display: block;
+      }
 
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
 
-    li {
-      display: contents;
-    }
+      li {
+        display: contents;
+      }
 
-    .ct-tabs__trigger[aria-disabled='true'] {
-      color: var(--color-text-muted);
-      opacity: var(--opacity-disabled, 0.5);
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-  `]
+      .ct-tabs__trigger[aria-disabled='true'] {
+        color: var(--color-text-muted);
+        opacity: var(--opacity-disabled, 0.5);
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+    `,
+  ],
 })
 export class AfNavTabsComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_NAV_TABS_I18N);
+
   /** Tab items to render. */
   tabs = input.required<AfNavTab[]>();
 
@@ -104,7 +103,7 @@ export class AfNavTabsComponent {
   size = input<AfNavTabsSize>('md');
 
   /** Accessible label for the tab navigation. */
-  ariaLabel = input('Sub navigation');
+  ariaLabel = input(this.i18n.navigation);
 
   containerClasses = computed(() => {
     const classes = ['ct-tabs'];

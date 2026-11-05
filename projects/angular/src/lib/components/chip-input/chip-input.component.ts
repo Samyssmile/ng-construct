@@ -9,8 +9,10 @@ import {
   signal,
   computed,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { AF_CHIP_INPUT_I18N } from './chip-input.i18n';
 
 /**
  * Chip input component for managing a list of string values.
@@ -59,19 +61,28 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
         class="ct-chip-input"
         [class.ct-chip-input--disabled]="disabled()"
         [class.ct-chip-input--focused]="focused()"
-        (click)="focusInput()">
+        (click)="focusInput()"
+      >
         @for (chip of chips(); track chip) {
-          <span
-            class="ct-chip"
-            [attr.aria-disabled]="disabled() || null">
+          <span class="ct-chip" [attr.aria-disabled]="disabled() || null">
             <span class="ct-chip__label">{{ chip }}</span>
             @if (!disabled()) {
               <button
                 type="button"
                 class="ct-chip__remove"
-                [attr.aria-label]="'Remove ' + chip"
-                (click)="remove(chip, $event)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                [attr.aria-label]="i18n.remove.replace('{label}', chip)"
+                (click)="remove(chip, $event)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             }
           </span>
@@ -154,6 +165,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   ],
 })
 export class AfChipInputComponent implements ControlValueAccessor {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_CHIP_INPUT_I18N);
+
   private static nextId = 0;
 
   /** Label shown above the input */
@@ -296,7 +310,7 @@ export class AfChipInputComponent implements ControlValueAccessor {
     if (!this.allowDuplicates() && this.chips().includes(value)) {
       return;
     }
-    this.chips.update(c => [...c, value]);
+    this.chips.update((c) => [...c, value]);
     this.emitChange();
     this.added.emit(value);
   }
@@ -306,6 +320,8 @@ export class AfChipInputComponent implements ControlValueAccessor {
   }
 
   private escapeSeparators(): string {
-    return this.separators().map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('');
+    return this.separators()
+      .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('');
   }
 }

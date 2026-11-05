@@ -7,10 +7,12 @@ import {
   model,
   signal,
   computed,
+  inject,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AfButtonComponent } from '../button';
 import { AfBadgeComponent } from '../badge';
+import { AF_FILE_UPLOAD_I18N } from './file-upload.i18n';
 
 export interface AfFileValidationError {
   file: File;
@@ -76,7 +78,8 @@ export interface AfFileEntry {
         (dragenter)="onDragEnter($event)"
         (dragover)="onDragOver($event)"
         (dragleave)="onDragLeave($event)"
-        (drop)="onDrop($event)">
+        (drop)="onDrop($event)"
+      >
         <input
           class="ct-file-upload__input"
           [id]="inputId()"
@@ -85,22 +88,23 @@ export interface AfFileEntry {
           [multiple]="multiple()"
           [disabled]="disabled()"
           [required]="required()"
-          [attr.aria-label]="label() || 'File upload'"
+          [attr.aria-label]="label() || i18n.region"
           [attr.aria-describedby]="ariaDescribedBy()"
           [attr.aria-invalid]="error() ? true : null"
           (change)="onFileSelected($event)"
-          (blur)="onTouched()" />
-        <span class="ct-file-upload__title">Drop files here or browse</span>
+          (blur)="onTouched()"
+        />
+        <span class="ct-file-upload__title">{{ i18n.dropzone }}</span>
         @if (hint()) {
           <span class="ct-file-upload__hint" [id]="hintId()">{{ hint() }}</span>
         }
         <span class="ct-button ct-button--secondary ct-button--sm" aria-hidden="true">
-          Browse files
+          {{ i18n.browse }}
         </span>
       </label>
 
       @if (fileEntries().length > 0) {
-        <ul class="ct-file-upload__list" aria-label="Selected files">
+        <ul class="ct-file-upload__list" [attr.aria-label]="i18n.selectedFiles">
           @for (entry of fileEntries(); track $index) {
             <li class="ct-file-upload__item" [attr.data-status]="entry.status">
               <div class="ct-file-upload__file">
@@ -121,8 +125,9 @@ export interface AfFileEntry {
                   <af-button
                     variant="ghost"
                     size="sm"
-                    [ariaLabel]="'Remove ' + entry.file.name"
-                    (clicked)="removeFile(entry)">
+                    [ariaLabel]="i18n.remove.replace('{name}', entry.file.name)"
+                    (clicked)="removeFile(entry)"
+                  >
                     Remove
                   </af-button>
                 }
@@ -164,6 +169,9 @@ export interface AfFileEntry {
   ],
 })
 export class AfFileUploadComponent implements ControlValueAccessor {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_FILE_UPLOAD_I18N);
+
   private static nextId = 0;
 
   /** Label shown above the dropzone */
@@ -258,7 +266,7 @@ export class AfFileUploadComponent implements ControlValueAccessor {
   removeFile(entry: AfFileEntry): void {
     this.fileEntries.update((entries) => entries.filter((e) => e !== entry));
     this.emitValue();
-    this.announce(`${entry.file.name} removed`);
+    this.announce(this.i18n.removed.replace('{name}', entry.file.name));
   }
 
   /** Formats bytes into a human-readable size string */
@@ -320,8 +328,8 @@ export class AfFileUploadComponent implements ControlValueAccessor {
     const validCount = newEntries.filter((e) => e.status === 'success').length;
     const errorCount = newEntries.filter((e) => e.status === 'error').length;
     const parts: string[] = [];
-    if (validCount > 0) parts.push(`${validCount} file${validCount > 1 ? 's' : ''} added`);
-    if (errorCount > 0) parts.push(`${errorCount} file${errorCount > 1 ? 's' : ''} rejected`);
+    if (validCount > 0) parts.push(this.i18n.added.replace('{count}', String(validCount)));
+    if (errorCount > 0) parts.push(this.i18n.rejected.replace('{count}', String(errorCount)));
     this.announce(parts.join(', '));
   }
 
@@ -332,7 +340,7 @@ export class AfFileUploadComponent implements ControlValueAccessor {
       errors.push({
         file,
         type: 'type',
-        message: `File type not accepted: ${file.name}`,
+        message: this.i18n.typeNotAccepted.replace('{name}', file.name),
       });
     }
 
@@ -340,7 +348,9 @@ export class AfFileUploadComponent implements ControlValueAccessor {
       errors.push({
         file,
         type: 'size',
-        message: `File too large: ${file.name} (${this.formatSize(file.size)})`,
+        message: this.i18n.tooLarge
+          .replace('{name}', file.name)
+          .replace('{size}', this.formatSize(file.size)),
       });
     }
 

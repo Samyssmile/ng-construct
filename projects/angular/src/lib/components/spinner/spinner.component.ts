@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy, input, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed, inject } from '@angular/core';
+import { AF_SPINNER_I18N } from './spinner.i18n';
 
 export type AfSpinnerSize = 'sm' | 'md' | 'lg';
 
@@ -12,25 +13,24 @@ export type AfSpinnerSize = 'sm' | 'md' | 'lg';
 @Component({
   selector: 'af-spinner',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <span
-      [class]="spinnerClasses()"
-      role="status"
-      [attr.aria-label]="label()">
-    </span>
-  `,
-  styles: [`
-    :host {
-      display: inline-block;
-    }
-  `]
+  template: ` <span [class]="spinnerClasses()" role="status" [attr.aria-label]="label()"> </span> `,
+  styles: [
+    `
+      :host {
+        display: inline-block;
+      }
+    `,
+  ],
 })
 export class AfSpinnerComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_SPINNER_I18N);
+
   /** Spinner size */
   size = input<AfSpinnerSize>('md');
 
   /** Accessible label for screen readers */
-  label = input('Loading');
+  label = input(this.i18n.loading);
 
   spinnerClasses = computed(() => {
     const classes = ['ct-spinner'];

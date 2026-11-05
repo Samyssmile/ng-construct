@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AF_BREADCRUMBS_I18N } from './breadcrumbs.i18n';
 
 export interface AfBreadcrumb {
   label: string;
@@ -28,7 +29,7 @@ export interface AfBreadcrumb {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    <nav class="ct-breadcrumbs" aria-label="Breadcrumb">
+    <nav class="ct-breadcrumbs" [attr.aria-label]="i18n.navigation">
       <ol class="ct-breadcrumbs__list">
         @for (item of items(); track $index; let isLast = $last) {
           <li class="ct-breadcrumbs__item">
@@ -53,13 +54,18 @@ export interface AfBreadcrumb {
       </ol>
     </nav>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+    `,
+  ],
 })
 export class AfBreadcrumbsComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_BREADCRUMBS_I18N);
+
   /** Breadcrumb items */
   items = input<AfBreadcrumb[]>([]);
 }

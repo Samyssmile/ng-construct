@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
+import { AF_TOOLBAR_I18N } from './toolbar.i18n';
 
 /**
  * Toolbar component for top-level app navigation
@@ -30,13 +31,18 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
       </div>
     </nav>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+    `,
+  ],
 })
 export class AfToolbarComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_TOOLBAR_I18N);
+
   /** Accessible label for the navigation landmark */
-  ariaLabel = input('Main navigation');
+  ariaLabel = input(this.i18n.navigation);
 }

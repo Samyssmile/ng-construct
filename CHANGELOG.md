@@ -5,6 +5,41 @@ All notable changes to `@neuravision/ng-construct` will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **AfNumberInput / AfCurrencyInput:** locale-aware numeric inputs (ControlValueAccessor + Validator).
+  While focused the raw text stays editable ("1234,5"), on blur it is formatted ("1.234,50").
+  Separators come from `Intl.NumberFormat#formatToParts`; `,` and `.` are both accepted as the
+  decimal separator when unambiguous. `af-currency-input` supports `valueMode="minor"` for exact
+  integer minor units (cents). Unit/currency addon via `ct-input-group__addon`, arrow-key stepping,
+  `min`/`max`/fraction-digit validation with `AF_NUMBER_INPUT_I18N`. Spec covers parsing tables,
+  CVA, validation, stepping and axe.
+- **AfStepper / AfStep:** progress indicator for multi-step flows. `<nav aria-label>` with an
+  ordered list, `aria-current="step"`, native buttons, linear mode (future steps disabled until the
+  previous ones are completed or optional), visually hidden position/state texts via
+  `AF_STEPPER_I18N`. Styled by Construct's `ct-stepper` (state via `aria-current="step"` and
+  `data-state`), so it follows Datum and Aperture; needs the Construct release that ships
+  `components/stepper.css`.
+- **AfBottomNav:** bottom navigation for small screens on Construct's `ct-bottom-nav`. Router items
+  get `aria-current="page"` (`exact` per item), items without `routerLink` are buttons and emit
+  `action` (e.g. "More"), icons via `<ng-template afBottomNavIcon let-item>`, `fixed` input,
+  `AF_BOTTOM_NAV_I18N`.
+- **AfInput:** `autocomplete` and `name` inputs are forwarded to the native input (password
+  managers, WCAG 1.3.5 input purpose).
+- **i18n for all components:** every built-in visible or screen-reader text now comes from an
+  injection token with English defaults (`AF_<NAME>_I18N` next to each component). New tokens:
+  app shell (v1 + v2), autocomplete, banner, breadcrumbs, chip, chip input, combobox, data table,
+  datepicker, drawer, file upload, modal, nav tabs, navbar, pagination, skip link, spinner, toast,
+  toolbar, bottom nav; the app shell panel label. Inputs with a text default (e.g. `previousLabel`,
+  `closeButtonAriaLabel`) take it from the token, so explicit inputs still win.
+- **`provideConstructI18n(preset)`:** sets the texts of all components in one call; partial
+  presets keep the English defaults for the rest. Typed by `AfConstructI18n`.
+- **German preset** as a separate, tree-shakable entry point:
+  `import { AF_I18N_DE } from '@neuravision/ng-construct/i18n/de'` →
+  `providers: [provideConstructI18n(AF_I18N_DE)]`. Neutral wording (no "du"/"Sie").
+
 ## [0.13.1] - 2026-11-03
 
 ### Fixed

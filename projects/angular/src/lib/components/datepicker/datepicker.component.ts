@@ -9,6 +9,7 @@ import {
   output,
   model,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -19,6 +20,7 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { resolveCalendarNames } from './datepicker-locale';
+import { AF_DATEPICKER_I18N } from './datepicker.i18n';
 
 /** Supported calendar views */
 export type AfDatepickerView = 'days' | 'months' | 'years';
@@ -142,7 +144,7 @@ function chunk<T>(items: T[], size: number): T[][] {
             [attr.aria-controls]="popoverId()"
             [attr.aria-invalid]="error() ? true : null"
             [attr.aria-describedby]="ariaDescribedBy()"
-            [attr.aria-label]="label() ? null : (placeholder() || 'Select date')"
+            [attr.aria-label]="label() ? null : placeholder() || i18n.selectDate"
             (click)="toggle()"
             (keydown)="onInputKeydown($event)"
             (blur)="onTouched()"
@@ -152,11 +154,21 @@ function chunk<T>(items: T[], size: number): T[][] {
             <button
               class="ct-datepicker__clear"
               type="button"
-              aria-label="Clear date"
-              (click)="clearValue($event)">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
+              [attr.aria-label]="i18n.clearDate"
+              (click)="clearValue($event)"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
@@ -170,28 +182,31 @@ function chunk<T>(items: T[], size: number): T[][] {
           role="dialog"
           [id]="popoverId()"
           [attr.aria-label]="dialogAriaLabel()"
-          [attr.aria-hidden]="!isOpen() || null">
-
+          [attr.aria-hidden]="!isOpen() || null"
+        >
           <div class="ct-datepicker__header">
             <button
               class="ct-button ct-button--ghost ct-button--icon"
               type="button"
               [attr.aria-label]="prevButtonAriaLabel()"
-              (click)="navigatePrevious()">
+              (click)="navigatePrevious()"
+            >
               &#8249;
             </button>
             <button
               class="ct-datepicker__title"
               type="button"
               [attr.aria-label]="titleAriaLabel()"
-              (click)="drillUp()">
+              (click)="drillUp()"
+            >
               {{ headerTitle() }}
             </button>
             <button
               class="ct-button ct-button--ghost ct-button--icon"
               type="button"
               [attr.aria-label]="nextButtonAriaLabel()"
-              (click)="navigateNext()">
+              (click)="navigateNext()"
+            >
               &#8250;
             </button>
           </div>
@@ -202,10 +217,15 @@ function chunk<T>(items: T[], size: number): T[][] {
                 class="ct-datepicker__grid"
                 role="grid"
                 [attr.aria-label]="gridAriaLabel()"
-                (keydown)="onDayGridKeydown($event)">
+                (keydown)="onDayGridKeydown($event)"
+              >
                 <div class="ct-datepicker__row" role="row">
                   @for (day of weekdayLabels(); track $index) {
-                    <div class="ct-datepicker__weekday" role="columnheader" [attr.aria-label]="weekdayFullLabels()[$index]">
+                    <div
+                      class="ct-datepicker__weekday"
+                      role="columnheader"
+                      [attr.aria-label]="weekdayFullLabels()[$index]"
+                    >
                       {{ day }}
                     </div>
                   }
@@ -216,7 +236,8 @@ function chunk<T>(items: T[], size: number): T[][] {
                       <div
                         class="ct-datepicker__cell"
                         role="gridcell"
-                        [attr.aria-selected]="isDayMarkedSelected(day) ? 'true' : null">
+                        [attr.aria-selected]="isDayMarkedSelected(day) ? 'true' : null"
+                      >
                         <button
                           class="ct-datepicker__day"
                           [attr.data-date]="getDateKey(day.date)"
@@ -233,7 +254,8 @@ function chunk<T>(items: T[], size: number): T[][] {
                           [disabled]="day.isDisabled || day.isUnavailable"
                           [attr.tabindex]="getDayTabIndex(day)"
                           type="button"
-                          (click)="onDayClick(day)">
+                          (click)="onDayClick(day)"
+                        >
                           {{ day.date.getDate() }}
                         </button>
                       </div>
@@ -246,8 +268,9 @@ function chunk<T>(items: T[], size: number): T[][] {
                   class="ct-datepicker__today"
                   type="button"
                   [disabled]="isTodayDisabled()"
-                  (click)="goToToday()">
-                  Today
+                  (click)="goToToday()"
+                >
+                  {{ i18n.today }}
                 </button>
               </div>
             }
@@ -255,15 +278,17 @@ function chunk<T>(items: T[], size: number): T[][] {
               <div
                 class="ct-datepicker__month-grid"
                 role="grid"
-                aria-label="Select month"
-                (keydown)="onMonthGridKeydown($event)">
+                [attr.aria-label]="i18n.selectMonth"
+                (keydown)="onMonthGridKeydown($event)"
+              >
                 @for (row of monthRows(); track row[0].index) {
                   <div class="ct-datepicker__row" role="row">
                     @for (m of row; track m.index) {
                       <div
                         class="ct-datepicker__cell"
                         role="gridcell"
-                        [attr.aria-selected]="m.isSelected ? 'true' : null">
+                        [attr.aria-selected]="m.isSelected ? 'true' : null"
+                      >
                         <button
                           class="ct-datepicker__month"
                           [attr.aria-label]="m.ariaLabel"
@@ -271,7 +296,8 @@ function chunk<T>(items: T[], size: number): T[][] {
                           [disabled]="m.isDisabled"
                           [attr.tabindex]="getMonthTabIndex(m.index)"
                           type="button"
-                          (click)="selectMonth(m.index)">
+                          (click)="selectMonth(m.index)"
+                        >
                           {{ m.shortLabel }}
                         </button>
                       </div>
@@ -284,22 +310,25 @@ function chunk<T>(items: T[], size: number): T[][] {
               <div
                 class="ct-datepicker__year-grid"
                 role="grid"
-                aria-label="Select year"
-                (keydown)="onYearGridKeydown($event)">
+                [attr.aria-label]="i18n.selectYear"
+                (keydown)="onYearGridKeydown($event)"
+              >
                 @for (row of yearRows(); track row[0].value) {
                   <div class="ct-datepicker__row" role="row">
                     @for (y of row; track y.value) {
                       <div
                         class="ct-datepicker__cell"
                         role="gridcell"
-                        [attr.aria-selected]="y.isSelected ? 'true' : null">
+                        [attr.aria-selected]="y.isSelected ? 'true' : null"
+                      >
                         <button
                           class="ct-datepicker__year"
                           [attr.data-highlighted]="isYearHighlighted(y.value) || null"
                           [disabled]="y.isDisabled"
                           [attr.tabindex]="getYearTabIndex(y.value)"
                           type="button"
-                          (click)="selectYear(y.value)">
+                          (click)="selectYear(y.value)"
+                        >
                           {{ y.value }}
                         </button>
                       </div>
@@ -384,6 +413,9 @@ function chunk<T>(items: T[], size: number): T[][] {
   ],
 })
 export class AfDatepickerComponent implements ControlValueAccessor, Validator {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_DATEPICKER_I18N);
+
   private static nextId = 0;
 
   // ── Public Inputs ────────────────────────────────────────────
@@ -392,7 +424,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
   label = input('');
 
   /** Input placeholder text */
-  placeholder = input('Select date');
+  placeholder = input(this.i18n.selectDate);
 
   /** Whether the datepicker is disabled */
   disabled = model(false);
@@ -409,8 +441,8 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
    * an invalid tag — means `'en-US'`, the original English names. Unlike the charts' `locale`,
    * it does not fall back to the runtime default.
    *
-   * Scope: names only. The week still starts on Monday, and the component's own strings
-   * ("Today", "Previous month", …) stay English.
+   * Scope: names only. The week still starts on Monday; the component's own strings
+   * ("Today", "Previous month", …) come from `AF_DATEPICKER_I18N`.
    */
   locale = input<string>();
 
@@ -511,8 +543,8 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
   });
 
   dialogAriaLabel = computed(() => {
-    if (this.mode() === 'range') return 'Choose date range';
-    return 'Choose date';
+    if (this.mode() === 'range') return this.i18n.chooseDateRange;
+    return this.i18n.chooseDate;
   });
 
   headerTitle = computed(() => {
@@ -529,9 +561,9 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
   titleAriaLabel = computed(() => {
     switch (this.currentView()) {
       case 'days':
-        return 'Switch to month view';
+        return this.i18n.switchToMonthView;
       case 'months':
-        return 'Switch to year view';
+        return this.i18n.switchToYearView;
       case 'years':
         return null;
     }
@@ -540,27 +572,27 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
   prevButtonAriaLabel = computed(() => {
     switch (this.currentView()) {
       case 'days':
-        return 'Previous month';
+        return this.i18n.previousMonth;
       case 'months':
-        return 'Previous year';
+        return this.i18n.previousYear;
       case 'years':
-        return 'Previous 12 years';
+        return this.i18n.previousYears;
     }
   });
 
   nextButtonAriaLabel = computed(() => {
     switch (this.currentView()) {
       case 'days':
-        return 'Next month';
+        return this.i18n.nextMonth;
       case 'months':
-        return 'Next year';
+        return this.i18n.nextYear;
       case 'years':
-        return 'Next 12 years';
+        return this.i18n.nextYears;
     }
   });
 
-  gridAriaLabel = computed(
-    () => this.names().formatMonthYear(new Date(this.currentYear(), this.currentMonth(), 1))
+  gridAriaLabel = computed(() =>
+    this.names().formatMonthYear(new Date(this.currentYear(), this.currentMonth(), 1)),
   );
 
   hasClearableValue = computed(() => {
@@ -592,8 +624,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
     const selected = this.selectedDate();
     const rStart = this.rangeStart();
     const rEnd = this.rangeEnd();
-    const previewEnd =
-      this.mode() === 'range' && this.rangeSelecting() ? this.focusedDate() : null;
+    const previewEnd = this.mode() === 'range' && this.rangeSelecting() ? this.focusedDate() : null;
     const effectiveEnd = rEnd ?? previewEnd;
 
     const firstDay = new Date(year, month, 1);
@@ -605,16 +636,29 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
 
     const prevLast = new Date(year, month, 0).getDate();
     for (let i = startPad - 1; i >= 0; i--) {
-      days.push(this.buildDay(new Date(year, month - 1, prevLast - i), false, today, selected, rStart, effectiveEnd));
+      days.push(
+        this.buildDay(
+          new Date(year, month - 1, prevLast - i),
+          false,
+          today,
+          selected,
+          rStart,
+          effectiveEnd,
+        ),
+      );
     }
 
     for (let i = 1; i <= lastDay.getDate(); i++) {
-      days.push(this.buildDay(new Date(year, month, i), true, today, selected, rStart, effectiveEnd));
+      days.push(
+        this.buildDay(new Date(year, month, i), true, today, selected, rStart, effectiveEnd),
+      );
     }
 
     const remaining = 42 - days.length;
     for (let i = 1; i <= remaining; i++) {
-      days.push(this.buildDay(new Date(year, month + 1, i), false, today, selected, rStart, effectiveEnd));
+      days.push(
+        this.buildDay(new Date(year, month + 1, i), false, today, selected, rStart, effectiveEnd),
+      );
     }
 
     return days;
@@ -1010,7 +1054,9 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
       case 'Enter':
       case ' ':
         event.preventDefault();
-        if (!this.isMonthDisabled(this.currentYear(), nextMonth, this.parsedMin(), this.parsedMax())) {
+        if (
+          !this.isMonthDisabled(this.currentYear(), nextMonth, this.parsedMin(), this.parsedMax())
+        ) {
           this.selectMonth(nextMonth);
         }
         return;
@@ -1379,8 +1425,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
   // ── Private: Date Arithmetic ─────────────────────────────────
 
   private shiftMonth(delta: number): void {
-    const base =
-      this.focusedDate() ?? new Date(this.currentYear(), this.currentMonth(), 1);
+    const base = this.focusedDate() ?? new Date(this.currentYear(), this.currentMonth(), 1);
     const next = this.addMonths(base, delta);
     this.setFocusedDate(next);
   }
