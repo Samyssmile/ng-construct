@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-05
+
 ### Added
 
 - **AfNumberInput / AfCurrencyInput:** locale-aware numeric inputs (ControlValueAccessor + Validator).
@@ -39,6 +41,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **German preset** as a separate, tree-shakable entry point:
   `import { AF_I18N_DE } from '@neuravision/ng-construct/i18n/de'` →
   `providers: [provideConstructI18n(AF_I18N_DE)]`. Neutral wording (no "du"/"Sie").
+
+### Changed
+
+- Peer dependency `@neuravision/construct` raised to `^2.4.0`: `af-stepper` and `af-bottom-nav` are
+  styled by `ct-stepper` and `ct-bottom-nav`, which ship with Construct 2.4.0.
 
 ## [0.13.1] - 2026-11-03
 
