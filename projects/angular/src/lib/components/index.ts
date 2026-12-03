@@ -58,3 +58,5 @@ export * from './bar-chart';
 export * from './donut-chart';
 export * from './sparkline';
 export * from './gauge';
+
+export * from './duration-input';

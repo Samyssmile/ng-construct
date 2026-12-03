@@ -1,3 +1,7 @@
+import {
+  AF_DURATION_INPUT_I18N,
+  AfDurationInputI18n,
+} from '../components/duration-input/duration-input.i18n';
 import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 import { AF_ACCORDION_I18N, AfAccordionI18n } from '../components/accordion/accordion.i18n';
 import { AF_ALERT_I18N, AfAlertI18n } from '../components/alert/alert.component';
@@ -57,6 +61,7 @@ export interface AfConstructI18n {
   navTabs: AfNavTabsI18n;
   navbar: AfNavbarI18n;
   numberInput: AfNumberInputI18n;
+  durationInput: AfDurationInputI18n;
   pagination: AfPaginationI18n;
   select: AfSelectI18n;
   selectMenu: AfSelectMenuI18n;
@@ -89,6 +94,7 @@ const TOKENS: { [K in keyof AfConstructI18n]: InjectionToken<AfConstructI18n[K]>
   navTabs: AF_NAV_TABS_I18N,
   navbar: AF_NAVBAR_I18N,
   numberInput: AF_NUMBER_INPUT_I18N,
+  durationInput: AF_DURATION_INPUT_I18N,
   pagination: AF_PAGINATION_I18N,
   select: AF_SELECT_I18N,
   selectMenu: AF_SELECT_MENU_I18N,

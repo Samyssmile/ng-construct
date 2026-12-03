@@ -66,6 +66,11 @@ export const AF_I18N_DE: AfConstructI18n = {
   modal: { close: 'Schließen' },
   navTabs: { navigation: 'Unternavigation' },
   navbar: { navigation: 'Hauptnavigation', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen' },
+  durationInput: {
+    parse: 'Das verstehe ich nicht als Dauer. Schreib z. B. 1:30 oder 90m.',
+    range: 'Gib eine Dauer zwischen {min} und {max} Minuten ein.',
+    interpretation: '= {hours} Std. {minutes} Min.',
+  },
   numberInput: {
     parse: 'Bitte eine gültige Zahl eingeben.',
     min: 'Der Wert muss mindestens {min} sein.',

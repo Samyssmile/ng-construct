@@ -172,3 +172,13 @@ Contributions are welcome! See the [Contributing Guide](CONTRIBUTING.md) and
 ## 📄 License
 
 [MIT](LICENSE) © Construct contributors
+
+### Duration input
+
+`AfDurationInputComponent` accepts `1:30`, `1,5`, `1.5`, `1h30` and `90m`. Bare numbers are hours. Its form value is integer minutes (or `null`), with a default range of 1–1440. The interpretation is linked with `aria-describedby`, not announced on every keystroke. Invalid input clears the form value and makes the control invalid. `AF_DURATION_INPUT_I18N` customizes messages; the German preset includes them.
+
+```html
+<af-duration-input label="Duration" [formControl]="minutes" />
+```
+
+Use it in a normal form: Enter submits through the browser's form semantics. `min`, `max`, `error`, `inputId`, `ariaLabel`, `placeholder`, and disabled form state are supported.
