@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-03
+
+### Fixed
+
+- **AfDatepicker:** focus works in apps without zone.js. Focus moves used `queueMicrotask`, which
+  runs before such apps render: opening the calendar left focus in the input, and PageUp/PageDown
+  dropped it to the body when the month changed. Focus now moves with `afterNextRender`, so opening
+  focuses the selected day (range: its start), and PageUp/PageDown, the month and year views and
+  Escape keep focus in the grid. Works with and without zone.js.
+
 ## [0.15.0] - 2026-11-20
 
 ### Added
