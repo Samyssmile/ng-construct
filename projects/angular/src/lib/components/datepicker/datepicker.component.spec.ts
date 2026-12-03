@@ -1319,6 +1319,100 @@ describe('AfDatepickerComponent', () => {
       expect(getNextButton().getAttribute('aria-label')).toBe('Next 12 years');
     });
   });
+
+  // ── Focus after render ────────────────────────────────────
+  // The helpers above call detectChanges() synchronously, so the calendar is rendered before any
+  // microtask runs. Apps without zone.js render later; these tests leave rendering to the
+  // scheduler and only await stability, as such an app does. (jsdom does not apply the CSS that
+  // hides a closed popover, so a plain open test cannot show focus landing too early.)
+
+  describe('focus without synchronous change detection', () => {
+    async function openByClick(): Promise<void> {
+      getInput().click();
+      await fixture.whenStable();
+    }
+
+    async function press(key: string): Promise<void> {
+      (document.activeElement as HTMLElement).dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true }),
+      );
+      await fixture.whenStable();
+    }
+
+    async function click(button: HTMLButtonElement): Promise<void> {
+      button.click();
+      await fixture.whenStable();
+    }
+
+    async function select(value: Date | AfDateRange): Promise<void> {
+      host.value.set(value);
+      await fixture.whenStable();
+    }
+
+    it('focuses the selected day when the calendar opens', async () => {
+      await select(new Date(2025, 0, 15));
+
+      await openByClick();
+
+      expect(document.activeElement).toBe(getDayByDate(2025, 0, 15));
+    });
+
+    it('focuses the range start when a range calendar opens', async () => {
+      host.mode.set('range');
+      await select({ start: new Date(2025, 0, 10), end: new Date(2025, 1, 5) });
+
+      await openByClick();
+
+      expect(document.activeElement).toBe(getDayByDate(2025, 0, 10));
+    });
+
+    it('focuses the selected day when reopening after browsing another month', async () => {
+      await select(new Date(2025, 0, 15));
+      await openByClick();
+      await click(getNextButton());
+      await openByClick(); // second click on the input closes the calendar
+
+      await openByClick();
+
+      expect(document.activeElement).toBe(getDayByDate(2025, 0, 15));
+    });
+
+    it('keeps focus in the grid when PageDown shows the next month', async () => {
+      await select(new Date(2025, 0, 15));
+      await openByClick();
+
+      await press('PageDown');
+
+      expect(document.activeElement).toBe(getDayByDate(2025, 1, 15));
+    });
+
+    it('focuses the month on drill-up and the first day after choosing a month', async () => {
+      await select(new Date(2025, 0, 15));
+      await openByClick();
+
+      await click(getTitleButton());
+      expect(document.activeElement).toBe(getMonthButtons()[0]);
+      await press('ArrowRight');
+      expect(document.activeElement).toBe(getMonthButtons()[1]);
+      await press('Enter');
+
+      expect(document.activeElement).toBe(getDayByDate(2025, 1, 1));
+    });
+
+    it('focuses the year on drill-up and the month again on Escape', async () => {
+      await select(new Date(2025, 0, 15));
+      await openByClick();
+      await click(getTitleButton());
+
+      await click(getTitleButton());
+      expect(document.activeElement).toBe(
+        getYearButtons().find((button) => button.textContent?.trim() === '2025'),
+      );
+      await press('Escape');
+
+      expect(document.activeElement).toBe(getMonthButtons()[0]);
+    });
+  });
 });
 
 // ── Reactive Forms Integration ──────────────────────────────

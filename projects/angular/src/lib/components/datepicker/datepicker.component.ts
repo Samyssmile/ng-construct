@@ -10,6 +10,8 @@ import {
   model,
   ChangeDetectionStrategy,
   inject,
+  Injector,
+  afterNextRender,
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -415,6 +417,7 @@ function chunk<T>(items: T[], size: number): T[][] {
 export class AfDatepickerComponent implements ControlValueAccessor, Validator {
   /** @docs-private Localized texts. */
   readonly i18n = inject(AF_DATEPICKER_I18N);
+  private readonly injector = inject(Injector);
 
   private static nextId = 0;
 
@@ -732,7 +735,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
     this.focusedYear.set(focusDate.getFullYear());
     this.currentView.set('days');
     this.isOpen.set(true);
-    queueMicrotask(() => this.focusDayButton(focusDate));
+    this.focusAfterRender(() => this.focusDayButton(focusDate));
   }
 
   /**
@@ -837,12 +840,12 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
     if (view === 'days') {
       this.focusedMonth.set(this.currentMonth());
       this.currentView.set('months');
-      queueMicrotask(() => this.focusMonthButton(this.focusedMonth()));
+      this.focusAfterRender(() => this.focusMonthButton(this.focusedMonth()));
     } else if (view === 'months') {
       this.focusedYear.set(this.currentYear());
       this.yearPageStart.set(Math.floor(this.currentYear() / 12) * 12);
       this.currentView.set('years');
-      queueMicrotask(() => this.focusYearButton(this.focusedYear()));
+      this.focusAfterRender(() => this.focusYearButton(this.focusedYear()));
     }
   }
 
@@ -883,7 +886,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
     this.currentView.set('days');
     const focusDate = new Date(this.currentYear(), monthIndex, 1);
     this.focusedDate.set(focusDate);
-    queueMicrotask(() => this.focusDayButton(focusDate));
+    this.focusAfterRender(() => this.focusDayButton(focusDate));
   }
 
   /** Selects a year from the year view and switches to months */
@@ -891,7 +894,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
     this.currentYear.set(year);
     this.focusedYear.set(year);
     this.currentView.set('months');
-    queueMicrotask(() => this.focusMonthButton(this.focusedMonth()));
+    this.focusAfterRender(() => this.focusMonthButton(this.focusedMonth()));
   }
 
   // ── Day Helpers for Template ─────────────────────────────────
@@ -1063,7 +1066,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
       case 'Escape':
         event.preventDefault();
         this.currentView.set('days');
-        queueMicrotask(() => this.focusDayButton(this.focusedDate() ?? new Date()));
+        this.focusAfterRender(() => this.focusDayButton(this.focusedDate() ?? new Date()));
         return;
       default:
         return;
@@ -1071,7 +1074,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
 
     event.preventDefault();
     this.focusedMonth.set(nextMonth);
-    queueMicrotask(() => this.focusMonthButton(nextMonth));
+    this.focusAfterRender(() => this.focusMonthButton(nextMonth));
   }
 
   /** Keyboard navigation within the year grid */
@@ -1114,7 +1117,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
       case 'Escape':
         event.preventDefault();
         this.currentView.set('months');
-        queueMicrotask(() => this.focusMonthButton(this.focusedMonth()));
+        this.focusAfterRender(() => this.focusMonthButton(this.focusedMonth()));
         return;
       default:
         return;
@@ -1127,7 +1130,7 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
       this.yearPageStart.update((s) => s + 12);
     }
     this.focusedYear.set(nextYear);
-    queueMicrotask(() => this.focusYearButton(nextYear));
+    this.focusAfterRender(() => this.focusYearButton(nextYear));
   }
 
   onDocumentClick(event: MouseEvent): void {
@@ -1375,11 +1378,20 @@ export class AfDatepickerComponent implements ControlValueAccessor, Validator {
 
   // ── Private: Focus Management ────────────────────────────────
 
+  /**
+   * Moves focus once the current state is rendered. A microtask is too early without zone.js:
+   * change detection runs later, so the popover would still be hidden and a newly shown day,
+   * month or year grid would not exist yet.
+   */
+  private focusAfterRender(focus: () => void): void {
+    afterNextRender(focus, { injector: this.injector });
+  }
+
   private setFocusedDate(date: Date): void {
     this.currentMonth.set(date.getMonth());
     this.currentYear.set(date.getFullYear());
     this.focusedDate.set(date);
-    queueMicrotask(() => this.focusDayButton(date));
+    this.focusAfterRender(() => this.focusDayButton(date));
   }
 
   private focusDayButton(date: Date): void {
