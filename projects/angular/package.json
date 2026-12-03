@@ -1,8 +1,13 @@
 {
   "name": "@neuravision/ng-construct",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Angular components for the Construct Design System",
-  "keywords": ["angular", "components", "design-system", "construct"],
+  "keywords": [
+    "angular",
+    "components",
+    "design-system",
+    "construct"
+  ],
   "peerDependencies": {
     "@angular/common": "^21.1.0 || ^22.0.0",
     "@angular/core": "^21.1.0 || ^22.0.0",

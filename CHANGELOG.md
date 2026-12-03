@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-20
+
+### Added
+
+- **AfDurationInput:** `af-duration-input` with integer-minute CVA values, forgiving hour/minute
+  notation (`1:30`, `1,5`, `1h30`, `90m`), an accessible interpretation and German/English
+  validation via `AF_DURATION_INPUT_I18N`; the German preset includes its texts.
+
 ## [0.14.0] - 2026-11-05
 
 ### Added
