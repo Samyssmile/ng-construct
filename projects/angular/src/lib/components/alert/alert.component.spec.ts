@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   AfAlertComponent,
   AfAlertVariant,
@@ -10,6 +10,7 @@ import axe from 'axe-core';
 
 @Component({
   imports: [AfAlertComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-alert
       [variant]="variant()"

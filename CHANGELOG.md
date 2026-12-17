@@ -5,6 +5,16 @@ All notable changes to `@neuravision/ng-construct` will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The workspace and demo now use Angular 22.3 and TypeScript 6.0. Test hosts
+  explicitly retain their previous change detection behavior. The library keeps
+  its explicit OnPush strategy, partial compilation and Angular 21.1 / 22 peer ranges.
+- The Angular CLI library builder now packages the public entry point in
+  `projects/angular/src/public-api.ts` and writes the package to `dist/angular`.
+
 ## [0.13.1] - 2026-11-03
 
 ### Fixed

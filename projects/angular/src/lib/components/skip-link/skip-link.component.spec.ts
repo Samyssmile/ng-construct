@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AfSkipLinkComponent } from './skip-link.component';
 
 @Component({
   imports: [AfSkipLinkComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-skip-link [target]="target()" [label]="label()" />
     <main [id]="target()">Main content</main>

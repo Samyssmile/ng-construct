@@ -10,7 +10,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/@neuravision/ng-construct?color=F4581C)](https://www.npmjs.com/package/@neuravision/ng-construct)
 [![CI](https://github.com/Samyssmile/ng-construct/actions/workflows/ci.yml/badge.svg)](https://github.com/Samyssmile/ng-construct/actions/workflows/ci.yml)
 [![Angular](https://img.shields.io/badge/Angular-21_%7C_22-DD0031?logo=angular&logoColor=white)](https://angular.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![WCAG 2.1 AA](https://img.shields.io/badge/WCAG_2.1-AA-2ea44f)](https://samyssmile.github.io/construct/)
 [![License: MIT](https://img.shields.io/npm/l/@neuravision/ng-construct?color=2ea44f)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2ea44f)](CONTRIBUTING.md)
@@ -146,14 +146,14 @@ Supported values: `light` (default), `dark`, `high-contrast`. With none set, the
 
 This repository is an Angular workspace with two projects:
 
-- **`projects/angular`** — the `@neuravision/ng-construct` library (built with ng-packagr)
+- **`projects/angular`** — the `@neuravision/ng-construct` library (built with `@angular/build:library`)
 - **`projects/demo`** — a showcase app that consumes the library
 
 ```bash
-npm install              # setup
-npm start                # demo app → http://localhost:4200
+npm ci                   # install locked dependencies
 npm run build            # build library, then demo
-ng test                  # unit tests (Vitest)
+npm start                # demo app → http://localhost:4200
+npx ng test angular --watch=false
 ```
 
 > The demo app must be built **after** the library, since it imports from `@neuravision/ng-construct`

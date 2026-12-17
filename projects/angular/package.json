@@ -1,5 +1,8 @@
 {
   "name": "@neuravision/ng-construct",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "version": "0.13.1",
   "description": "Angular components for the Construct Design System",
   "keywords": ["angular", "components", "design-system", "construct"],
@@ -9,9 +12,6 @@
     "@angular/router": "^21.1.0 || ^22.0.0",
     "@neuravision/construct": "^2.0.0",
     "@lucide/angular": "^1.0.0-rc.0"
-  },
-  "dependencies": {
-    "tslib": "^2.3.0"
   },
   "sideEffects": false
 }

@@ -14,7 +14,6 @@ updates:
         patterns:
           - "@angular/*"
           - "@angular-devkit/*"
-          - "ng-packagr"
 
   # Keep the GitHub Actions used in workflows up to date.
   - package-ecosystem: github-actions

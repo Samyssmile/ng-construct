@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { AfComboboxComponent, AfComboboxOption } from './combobox.component';
 
@@ -639,6 +639,7 @@ describe('AfComboboxComponent', () => {
 
 @Component({
   template: `<af-combobox [options]="options" [formControl]="control" label="Fruit" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfComboboxComponent, ReactiveFormsModule],
 })
 class TestHostComponent {

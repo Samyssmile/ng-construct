@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   AfFileUploadComponent,
@@ -585,6 +585,7 @@ function mockDragEvent(type: string, files?: File[]): DragEvent {
 
 @Component({
   template: `<af-file-upload [formControl]="control" label="Attachments" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfFileUploadComponent, ReactiveFormsModule],
 })
 class TestHostComponent {

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AfGaugeComponent } from './gauge.component';
 import { AfGaugeHarness } from './gauge.harness';
@@ -8,6 +8,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfGaugeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-gauge
       [ariaLabel]="ariaLabel()"

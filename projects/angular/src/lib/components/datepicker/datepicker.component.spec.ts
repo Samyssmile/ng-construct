@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   AfDatepickerComponent,
@@ -13,6 +13,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfDatepickerComponent, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-datepicker
       [label]="label()"
@@ -59,6 +60,7 @@ class TestHostComponent {
 
 @Component({
   imports: [AfDatepickerComponent, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-datepicker
       label="Date"

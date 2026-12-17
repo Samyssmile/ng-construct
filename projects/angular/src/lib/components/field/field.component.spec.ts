@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AfFieldComponent } from './field.component';
 
@@ -6,6 +6,7 @@ import { AfFieldComponent } from './field.component';
 
 @Component({
   imports: [AfFieldComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-field
       [label]="label()"

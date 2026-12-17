@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AfTreeComponent } from './tree.component';
 import { AfTreeHarness } from './tree.harness';
@@ -59,6 +59,7 @@ function makeOrgs(): TreeNode<OrgPayload>[] {
 
 @Component({
   imports: [AfTreeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-tree
       [nodes]="nodes()"

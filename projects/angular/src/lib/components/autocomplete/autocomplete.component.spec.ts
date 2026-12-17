@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   AfAutocompleteComponent,
   AfAutocompleteOption,
@@ -200,6 +200,7 @@ describe('AfAutocompleteComponent', () => {
 
 @Component({
   imports: [AfAutocompleteComponent, AfAutocompleteOptionDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-autocomplete [options]="options()" [query]="''">
       <ng-template afAutocompleteOption let-option="option">

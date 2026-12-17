@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AfBarChartComponent } from './bar-chart.component';
 import { AfBarChartHarness } from './bar-chart.harness';
@@ -8,6 +8,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfBarChartComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-bar-chart
       [ariaLabel]="ariaLabel()"

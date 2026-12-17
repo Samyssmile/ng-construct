@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   AfPopoverComponent,
   AfPopoverTriggerDirective,
@@ -10,6 +10,7 @@ import {
 
 @Component({
   imports: [AfPopoverComponent, AfPopoverTriggerDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-popover
       [(open)]="open"
