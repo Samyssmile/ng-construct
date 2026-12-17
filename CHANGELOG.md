@@ -5,6 +5,81 @@ All notable changes to `@neuravision/ng-construct` will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-11-03
+
+### Fixed
+
+- **AfNavTabs:** the tab of the current route shows its active indicator again, in both the
+  `default` and `pill` variant. The active link now carries `data-state="active"`, which
+  Construct's tabs stylesheet already styles, instead of a component-local copy of those rules
+  keyed to `ct-tabs__trigger--active`. `aria-current="page"` is set through Router's
+  `ariaCurrentWhenActive`. New spec covers navigation in both variants, query parameters and
+  fragments on the current route, disabled tabs and axe.
+
+## [0.13.0] - 2026-10-12
+
+### Added
+
+- **AfDatepicker:** new `locale` input (BCP-47, e.g. `'en-GB'`, `'de-DE'`; pass Angular's
+  `LOCALE_ID` to match `DatePipe`). Month and weekday names, the calendar title, the month-grid
+  labels and each day's accessible name now come from `Intl.DateTimeFormat` instead of hard-coded
+  English tables, so a picker in an en-GB app reads "Sept" like the rest of the page and a German
+  one "März". Unset — or an invalid tag such as `en_GB` — means `'en-US'`, which reproduces the
+  previous names exactly (covered by a regression spec). Scope: names only; the week still starts
+  on Monday and the component's own strings ("Today", "Previous month", …) stay English.
+- **AfDatepicker:** `dateFormat` understands `MMMM` (full month name) next to `MMM`.
+- **AfLineChart:** new `tickLabels` input — short x-axis text per category, aligned 1:1 with
+  `categories` (e.g. `14:00` while the category reads `29 Sept 2026, 14:00`). Only the axis uses
+  it; the data table and point tooltips keep the full category.
+
+### Changed
+
+- **AfDatepicker:** a day's accessible name follows the locale's long date format. For the
+  default en-US that is "September 15, 2026" (0.12.1 read "15 September 2026").
+- **AfDatepicker:** `weekdayLabels` / `weekdayFullLabels` are now read-only signals derived from
+  `locale` (they were plain arrays).
+- **AfTabs:** `tabs` is now a read-only signal derived from the projected panels (it was a plain
+  array written by an effect). **AfTabPanel** gains `resolvedId`, the bound `id` or a stable
+  generated one; `ensureId()` still works but is no longer needed.
+
+### Fixed
+
+- **AfLineChart:** x-axis labels no longer overlap. Labels were thinned to at most 12 regardless
+  of their length, so dates like `2026-09-01` collided from about 30 categories on, and the last
+  label was always forced in, even right next to the previous one. The chart now estimates each
+  label's width (SSR-safe, no DOM measurement) and labels every n-th category so neighbours keep a
+  gap; the last category stays labelled and replaces the previous pick if they would collide.
+  The thinning lives in `chart-geometry` (`pickTickIndices`, `estimateTextWidth`) for the other
+  charts to adopt.
+- **AfTabs:** a trigger now updates when its panel's `label` or `disabled` binding changes. The
+  OnPush tab bar rendered a plain array, so a live label such as `Members (3)` stayed stale until
+  something else re-rendered the tabs (e.g. switching tabs). Covered by a regression spec, along
+  with id wiring, keyboard navigation and axe.
+
+## [0.12.1] - 2026-09-29
+
+### Fixed
+
+- **AfDatepicker:** passes axe-core again in every view. The day, month and year grids now
+  follow Construct's APG date-picker markup: gridcells sit inside `role="row"` elements
+  (`ct-datepicker__row` / `ct-datepicker__cell`), `aria-selected` moves from the button to its
+  gridcell, and the buttons keep their native button role. Previously every gridcell was a direct
+  child of the grid (`aria-required-parent` / `aria-required-children`, critical). Day buttons
+  carry the full date as accessible name ("15 September 2026"), month buttons month and year.
+- **AfDatepicker:** the trigger input has `role="combobox"`. `aria-expanded` is not allowed on
+  a plain text input (`aria-allowed-attr`, critical); on a combobox it is, together with the
+  existing `aria-haspopup="dialog"` and `aria-controls`.
+- **AfDatepicker (range mode):** dismissing the calendar after picking only a start day (Escape,
+  outside click, re-clicking the input) restores the last committed range. Before, the input kept
+  showing the half-picked "1 Sep 2026 – ..." although nothing was applied, so the control
+  misstated the active filter.
+- **AfDatepicker (range mode):** opening the calendar shows and focuses the committed range start
+  instead of always jumping to today.
+- **AfDatepicker:** a pick fires `valueChanges` once instead of twice. The component called
+  `onValidatorChange()` right after `onChange()`; the second `updateValueAndValidity()` re-emitted
+  the same value (consumers reacting to `valueChanges` ran twice). The value change already
+  re-runs the component's validator, so the call was redundant.
+
 ## [0.12.0] - 2026-09-17
 
 ### Fixed
