@@ -612,28 +612,13 @@ describe('AfSelectComponent i18n', () => {
 
 // ── Accessibility (axe-core) ────────────────────────────────────
 
-@Component({
-  template: `
-    <af-select
-      [options]="options"
-      [formControl]="control"
-      label="Role"
-      placeholder="Pick one" />
-  `,
-  imports: [AfSelectComponent, ReactiveFormsModule],
-})
-class AxeDefaultHostComponent {
-  options = ROLES;
-  control = new FormControl<string | null>(null);
-}
-
 describe('Accessibility (axe-core)', () => {
   it('should have no violations in default state', async () => {
     await TestBed.configureTestingModule({
-      imports: [AxeDefaultHostComponent],
+      imports: [SelectReactiveHostComponent],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(AxeDefaultHostComponent);
+    const fixture = TestBed.createComponent(SelectReactiveHostComponent);
     fixture.detectChanges();
     await checkA11y(fixture.nativeElement);
   });
@@ -650,10 +635,10 @@ describe('Accessibility (axe-core)', () => {
 
   it('should have no violations when disabled', async () => {
     await TestBed.configureTestingModule({
-      imports: [AxeDefaultHostComponent],
+      imports: [SelectReactiveHostComponent],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(AxeDefaultHostComponent);
+    const fixture = TestBed.createComponent(SelectReactiveHostComponent);
     fixture.componentInstance.control.disable();
     fixture.detectChanges();
     await checkA11y(fixture.nativeElement);
@@ -693,14 +678,14 @@ describe('Accessibility (axe-core)', () => {
 // ── RTL support ─────────────────────────────────────────────────
 
 describe('RTL support', () => {
-  let fixture: ComponentFixture<AxeDefaultHostComponent>;
+  let fixture: ComponentFixture<SelectReactiveHostComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AxeDefaultHostComponent],
+      imports: [SelectReactiveHostComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AxeDefaultHostComponent);
+    fixture = TestBed.createComponent(SelectReactiveHostComponent);
     fixture.nativeElement.setAttribute('dir', 'rtl');
     fixture.detectChanges();
   });
