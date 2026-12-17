@@ -50,6 +50,11 @@ Add the Construct global styles to your `styles.css`:
 
 **Requirements:** Angular `21.1+` or `22.x` · `@neuravision/construct` `^2.4.0`
 
+Use matching versions of `@angular/core`, `@angular/forms` and `@angular/router`.
+On Angular 21, install any missing peers at the exact version of your application first.
+For example, an app on Angular 21.1.2 can run `npm install @angular/forms@21.1.2 @angular/router@21.1.2`
+to prevent npm selecting Angular 22 for a missing peer.
+
 ## 🚀 Usage
 
 Import the standalone components you need and use their `af-` selectors:

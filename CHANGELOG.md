@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `projects/angular/src/public-api.ts` and writes the package to `dist/angular`.
 - The Angular test runner now uses Vitest 5.1.
 
+### Fixed
+
+- The package now declares the `@angular/forms` peer dependency required by its validators
+  and value accessors. Use the same version as `@angular/core`.
+
 ## [0.15.1] - 2026-12-03
 
 ### Fixed

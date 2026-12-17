@@ -2,6 +2,10 @@
 
 Standalone Angular components for the [Construct design system](https://github.com/Samyssmile/construct).
 Requires Angular 21.1 or 22 and Construct 2.4 or later in the 2.x series.
+Use matching versions of `@angular/core`, `@angular/forms` and `@angular/router`.
+On Angular 21, install any missing peers at the exact version of your application first.
+For example, an app on Angular 21.1.2 can run `npm install @angular/forms@21.1.2 @angular/router@21.1.2`
+to prevent npm selecting Angular 22 for a missing peer.
 
 ```sh
 npm install @neuravision/ng-construct @neuravision/construct @lucide/angular
