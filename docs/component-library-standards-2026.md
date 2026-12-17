@@ -25,7 +25,7 @@
 
 ### Angular Package Format (APF)
 
-Die Library MUSS dem **Angular Package Format** entsprechen. Das wird durch `ng-packagr` sichergestellt.
+Die Library MUSS dem **Angular Package Format** entsprechen. Der Angular-CLI-Builder `@angular/build:library` erzeugt dieses Format.
 
 ### Tree-Shaking
 

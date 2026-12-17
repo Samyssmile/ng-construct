@@ -146,14 +146,14 @@ Supported values: `light` (default), `dark`, `high-contrast`. With none set, the
 
 This repository is an Angular workspace with two projects:
 
-- **`projects/angular`** — the `@neuravision/ng-construct` library (built with ng-packagr)
+- **`projects/angular`** — the `@neuravision/ng-construct` library (built with `@angular/build:library`)
 - **`projects/demo`** — a showcase app that consumes the library
 
 ```bash
-npm install              # setup
-npm start                # demo app → http://localhost:4200
+npm ci                   # install locked dependencies
 npm run build            # build library, then demo
-ng test                  # unit tests (Vitest)
+npm start                # demo app → http://localhost:4200
+npx ng test angular --watch=false
 ```
 
 > The demo app must be built **after** the library, since it imports from `@neuravision/ng-construct`

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Angular workspace for the **Construct Design System**. Contains two projects:
 
-- **`projects/angular`** — `@neuravision/ng-construct` component library (built with ng-packagr)
+- **`projects/angular`** — `@neuravision/ng-construct` component library (built with the Angular CLI)
 - **`projects/demo`** — Demo/showcase app consuming the library
 
 The library wraps the CSS-based design system [`@neuravision/construct`](https://github.com/Samyssmile/construct) into Angular components. During local development it is linked from a sibling `../design` checkout.
@@ -80,7 +80,7 @@ The demo app uses manual view switching via a `currentView` signal (not Angular 
 
 - **Angular** 22.3 / **TypeScript** 6.0 / **Vitest** 4
 - **Prettier** configured in `package.json` (100 char width, single quotes, angular HTML parser)
-- **ng-packagr** for library builds
+- **`@angular/build:library`** for library builds
 - **npm** 11.7 (pinned via `packageManager` field)
 - No ESLint configured
 

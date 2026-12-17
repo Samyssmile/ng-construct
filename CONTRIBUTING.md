@@ -25,7 +25,7 @@ npm start          # demo app at http://localhost:4200
 
 ```
 projects/
-  angular/   @neuravision/ng-construct — the library (ng-packagr)
+  angular/   @neuravision/ng-construct — the library (@angular/build:library)
   demo/      showcase app that consumes the library
 ```
 
