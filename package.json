@@ -33,7 +33,7 @@
     "@angular/platform-browser": "^22.3.3",
     "@angular/router": "^22.3.3",
     "@lucide/angular": "^1.47.0",
-    "@neuravision/construct": "^2.3.1",
+    "@neuravision/construct": "^2.4.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.9.1"
   },
