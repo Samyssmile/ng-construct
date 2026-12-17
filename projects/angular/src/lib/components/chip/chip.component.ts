@@ -6,7 +6,9 @@ import {
   input,
   model,
   output,
+  inject,
 } from '@angular/core';
+import { AF_CHIP_I18N } from './chip.i18n';
 
 export type AfChipVariant = 'default' | 'info' | 'success' | 'warning' | 'danger';
 export type AfChipAppearance = 'subtle' | 'outline' | 'solid';
@@ -45,7 +47,8 @@ export type AfChipSize = 'sm' | 'md' | 'lg';
       class="ct-chip__action"
       [attr.role]="selectable() && removable() ? 'button' : null"
       [attr.tabindex]="selectable() && removable() && !disabled() ? '0' : null"
-      [attr.aria-pressed]="selectable() && removable() ? selected() : null">
+      [attr.aria-pressed]="selectable() && removable() ? selected() : null"
+    >
       @if (dot()) {
         <span class="ct-chip__dot" aria-hidden="true"></span>
       } @else {
@@ -72,7 +75,8 @@ export type AfChipSize = 'sm' | 'md' | 'lg';
         type="button"
         class="ct-chip__remove"
         [attr.aria-label]="removeAriaLabel()"
-        (click)="handleRemove($event)">
+        (click)="handleRemove($event)"
+      >
         <svg
           viewBox="0 0 24 24"
           width="16"
@@ -81,7 +85,8 @@ export type AfChipSize = 'sm' | 'md' | 'lg';
           stroke="currentColor"
           stroke-width="2"
           stroke-linecap="round"
-          aria-hidden="true">
+          aria-hidden="true"
+        >
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
@@ -110,6 +115,9 @@ export type AfChipSize = 'sm' | 'md' | 'lg';
   `,
 })
 export class AfChipComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_CHIP_I18N);
+
   /** Semantic color variant. */
   variant = input<AfChipVariant>('default');
 
@@ -141,7 +149,7 @@ export class AfChipComponent {
   ariaLabel = input<string>();
 
   /** Accessible label for the remove button. Should be localized by the consumer. */
-  removeAriaLabel = input('Remove');
+  removeAriaLabel = input(this.i18n.remove);
 
   /** Emits the chip's `value` when the remove button is clicked or Delete/Backspace is pressed. */
   removed = output<unknown>();
@@ -191,14 +199,14 @@ export class AfChipComponent {
 
   handleClick(): void {
     if (!this.selectable() || this.disabled()) return;
-    this.selected.update(v => !v);
+    this.selected.update((v) => !v);
   }
 
   handleKeydown(event: Event): void {
     if ((event.target as HTMLElement).closest('.ct-chip__remove')) return;
     if (!this.selectable() || this.disabled()) return;
     event.preventDefault();
-    this.selected.update(v => !v);
+    this.selected.update((v) => !v);
   }
 
   handleRemoveKeydown(event: Event): void {

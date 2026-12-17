@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy, input, output, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, output, computed, inject } from '@angular/core';
+import { AF_PAGINATION_I18N } from './pagination.i18n';
 
 /**
  * Pagination component
@@ -14,7 +15,7 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
   selector: 'af-pagination',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav class="ct-pagination" aria-label="Pagination">
+    <nav class="ct-pagination" [attr.aria-label]="i18n.navigation">
       <ul class="ct-pagination__list">
         <li>
           <button
@@ -22,7 +23,8 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
             [attr.aria-disabled]="currentPage() === 1 ? 'true' : null"
             [disabled]="currentPage() === 1"
             type="button"
-            (click)="goToPage(currentPage() - 1)">
+            (click)="goToPage(currentPage() - 1)"
+          >
             {{ previousLabel() }}
           </button>
         </li>
@@ -35,7 +37,8 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
                 class="ct-pagination__link"
                 [attr.aria-current]="currentPage() === page ? 'page' : null"
                 type="button"
-                (click)="goToPage(page)">
+                (click)="goToPage(page)"
+              >
                 {{ page }}
               </button>
             }
@@ -47,20 +50,26 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
             [attr.aria-disabled]="currentPage() === totalPages() ? 'true' : null"
             [disabled]="currentPage() === totalPages()"
             type="button"
-            (click)="goToPage(currentPage() + 1)">
+            (click)="goToPage(currentPage() + 1)"
+          >
             {{ nextLabel() }}
           </button>
         </li>
       </ul>
     </nav>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+    `,
+  ],
 })
 export class AfPaginationComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_PAGINATION_I18N);
+
   /** Current page number (1-indexed) */
   currentPage = input(1);
 
@@ -68,10 +77,10 @@ export class AfPaginationComponent {
   totalPages = input(1);
 
   /** Label for previous button */
-  previousLabel = input('Prev');
+  previousLabel = input(this.i18n.previous);
 
   /** Label for next button */
-  nextLabel = input('Next');
+  nextLabel = input(this.i18n.next);
 
   /** Maximum number of page buttons to show */
   maxVisiblePages = input(7);
@@ -108,7 +117,12 @@ export class AfPaginationComponent {
   });
 
   goToPage(page: number | string): void {
-    if (typeof page === 'number' && page >= 1 && page <= this.totalPages() && page !== this.currentPage()) {
+    if (
+      typeof page === 'number' &&
+      page >= 1 &&
+      page <= this.totalPages() &&
+      page !== this.currentPage()
+    ) {
       this.pageChange.emit(page);
     }
   }

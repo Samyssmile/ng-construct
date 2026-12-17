@@ -6,6 +6,7 @@ import {
   ElementRef,
   DOCUMENT,
 } from '@angular/core';
+import { AF_SKIP_LINK_I18N } from './skip-link.i18n';
 
 /**
  * Skip-link component for keyboard-only navigation bypass.
@@ -25,11 +26,7 @@ import {
   selector: 'af-skip-link',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a
-      class="ct-skip-link"
-      [attr.href]="'#' + target()"
-      (click)="focusTarget($event)"
-    >
+    <a class="ct-skip-link" [attr.href]="'#' + target()" (click)="focusTarget($event)">
       {{ label() }}
     </a>
   `,
@@ -42,11 +39,14 @@ import {
   ],
 })
 export class AfSkipLinkComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_SKIP_LINK_I18N);
+
   /** ID of the element to skip to (without the leading `#`). */
   target = input.required<string>();
 
   /** Visible label text shown when the link receives focus. */
-  label = input('Skip to main content');
+  label = input(this.i18n.label);
 
   private readonly document = inject(DOCUMENT);
 

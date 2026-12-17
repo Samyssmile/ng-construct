@@ -4,6 +4,9 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
+    "paths": {
+      "@neuravision/ng-construct": ["./src/public-api.ts"]
+    },
     "types": [
       "vitest/globals"
     ]

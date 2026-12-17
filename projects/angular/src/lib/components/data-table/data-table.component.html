@@ -17,7 +17,7 @@
                   [checked]="allSelected"
                   [indeterminate]="someSelected"
                   (change)="toggleAll($any($event.target).checked)"
-                  aria-label="Select all rows" />
+                  [attr.aria-label]="i18n.selectAll" />
               </label>
             </th>
           }
@@ -46,7 +46,7 @@
                     type="checkbox"
                     [checked]="isSelected(row)"
                     (change)="toggleSelection(row, $event)"
-                    aria-label="Select row" />
+                    [attr.aria-label]="i18n.selectRow" />
                 </label>
               </td>
             }

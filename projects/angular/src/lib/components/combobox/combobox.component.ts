@@ -8,8 +8,10 @@ import {
   model,
   signal,
   viewChild,
+  inject,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { AF_COMBOBOX_I18N } from './combobox.i18n';
 
 export interface AfComboboxOption {
   value: unknown;
@@ -64,10 +66,7 @@ export interface AfComboboxOption {
         </label>
       }
 
-      <div
-        [class]="comboboxClasses()"
-        [attr.data-state]="isOpen() ? 'open' : 'closed'"
-      >
+      <div [class]="comboboxClasses()" [attr.data-state]="isOpen() ? 'open' : 'closed'">
         <div class="ct-combobox__input-wrap">
           <input
             #inputEl
@@ -162,12 +161,7 @@ export interface AfComboboxOption {
           }
         </ul>
 
-        <div
-          class="ct-combobox__status"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div class="ct-combobox__status" role="status" aria-live="polite" aria-atomic="true">
           {{ statusMessage() }}
         </div>
       </div>
@@ -190,6 +184,9 @@ export interface AfComboboxOption {
   ],
 })
 export class AfComboboxComponent implements ControlValueAccessor {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_COMBOBOX_I18N);
+
   private static nextId = 0;
 
   /** Label for the combobox field */
@@ -217,7 +214,7 @@ export class AfComboboxComponent implements ControlValueAccessor {
   size = input<'sm' | 'md' | 'lg'>('md');
 
   /** Text shown when no options match the filter */
-  emptyText = input('No results found');
+  emptyText = input(this.i18n.noResults);
 
   /** Value comparison function for object values */
   compareWith = input<(a: unknown, b: unknown) => boolean>((a, b) => a === b);

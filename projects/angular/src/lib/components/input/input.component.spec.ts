@@ -537,3 +537,20 @@ describe('AfInputComponent — i18n custom token', () => {
     expect(span.getAttribute('aria-label')).toBe('Pflichtfeld');
   });
 });
+
+describe('AfInputComponent autocomplete', () => {
+  @Component({
+    imports: [AfInputComponent],
+    template: `<af-input label="E-Mail" autocomplete="email" name="email" inputId="mail" />`,
+  })
+  class AutocompleteHostComponent {}
+
+  it('forwards autocomplete and name to the native input', () => {
+    TestBed.configureTestingModule({ imports: [AutocompleteHostComponent] });
+    const fixture = TestBed.createComponent(AutocompleteHostComponent);
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.getAttribute('autocomplete')).toBe('email');
+    expect(input.getAttribute('name')).toBe('email');
+  });
+});

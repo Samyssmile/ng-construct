@@ -1,63 +1,46 @@
-# Angular
+# @neuravision/ng-construct
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+Standalone Angular components for the [Construct design system](https://github.com/Samyssmile/construct).
+Requires Angular 21.1 or 22 and Construct 2.4 or later in the 2.x series.
+Use matching versions of `@angular/core`, `@angular/forms` and `@angular/router`.
+On Angular 21, install any missing peers at the exact version of your application first.
+For example, an app on Angular 21.1.2 can run `npm install @angular/forms@21.1.2 @angular/router@21.1.2`
+to prevent npm selecting Angular 22 for a missing peer.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm install @neuravision/ng-construct @neuravision/construct @lucide/angular
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Add both imports to your global stylesheet.
 
-```bash
-ng generate --help
+```css
+@import '@neuravision/construct/foundations.css';
+@import '@neuravision/construct/components/components.css';
 ```
 
-## Building
+Import the components you use directly.
 
-To build the library, run:
+```ts
+import { Component } from '@angular/core';
+import { AfDurationInputComponent } from '@neuravision/ng-construct';
 
-```bash
-ng build angular
+@Component({
+  selector: 'app-duration',
+  imports: [AfDurationInputComponent],
+  template: '<af-duration-input label="Duration" />',
+})
+export class DurationComponent {}
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
+To use German labels and validation messages, add the preset to your application providers.
 
-### Publishing the Library
+```ts
+import { provideConstructI18n } from '@neuravision/ng-construct';
+import { AF_I18N_DE } from '@neuravision/ng-construct/i18n/de';
 
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-   ```bash
-   cd dist/angular
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+export const appConfig = {
+  providers: [provideConstructI18n(AF_I18N_DE)],
+};
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[Component guide](https://github.com/Samyssmile/ng-construct#readme) · [Changelog](https://github.com/Samyssmile/ng-construct/blob/main/CHANGELOG.md) · [MIT license](https://github.com/Samyssmile/ng-construct/blob/main/LICENSE)
