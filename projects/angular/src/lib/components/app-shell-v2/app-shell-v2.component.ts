@@ -5,9 +5,11 @@ import {
   input,
   model,
   computed,
+  inject,
 } from '@angular/core';
 import { AfSkipLinkComponent } from '../skip-link';
 import { AfShellSidebarState, AfShellPanelState } from '../app-shell';
+import { AF_APP_SHELL_I18N } from '../app-shell/app-shell.i18n';
 
 /**
  * Toolbar rendered inside the main content area of an App Shell V2.
@@ -96,7 +98,8 @@ export class AfAppShellV2ToolbarComponent {
     <div
       [class]="shellClasses()"
       [attr.data-sidebar-state]="sidebarState()"
-      [attr.data-panel-state]="panelState()">
+      [attr.data-panel-state]="panelState()"
+    >
       <af-skip-link [target]="mainId()" [label]="skipLinkLabel()" />
 
       @if (withHeader()) {
@@ -122,10 +125,7 @@ export class AfAppShellV2ToolbarComponent {
         </aside>
       </div>
 
-      <div
-        class="ct-app-shell-v2__backdrop"
-        (click)="onBackdropClick()"
-        aria-hidden="true"></div>
+      <div class="ct-app-shell-v2__backdrop" (click)="onBackdropClick()" aria-hidden="true"></div>
     </div>
   `,
   styles: [
@@ -137,6 +137,9 @@ export class AfAppShellV2ToolbarComponent {
   ],
 })
 export class AfAppShellV2Component {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_APP_SHELL_I18N);
+
   /** Current sidebar state — two-way bindable. */
   sidebarState = model<AfShellSidebarState>('expanded');
 
@@ -162,16 +165,16 @@ export class AfAppShellV2Component {
   glass = input(false, { transform: booleanAttribute });
 
   /** Accessible label for the sidebar landmark. */
-  sidebarLabel = input('Site navigation');
+  sidebarLabel = input(this.i18n.sidebar);
 
   /** Accessible label for the panel landmark. */
-  panelLabel = input('Details');
+  panelLabel = input(this.i18n.panel);
 
   /** ID of the main content element (used by skip-link). */
   mainId = input('main-content');
 
   /** Visible text of the skip-link. */
-  skipLinkLabel = input('Skip to content');
+  skipLinkLabel = input(this.i18n.skipLink);
 
   shellClasses = computed(() => {
     const classes = ['ct-app-shell-v2'];

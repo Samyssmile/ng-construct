@@ -6,10 +6,12 @@ import {
   computed,
   effect,
   contentChildren,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { AfCellDefDirective } from './cell-def.directive';
+import { AF_DATA_TABLE_I18N } from './data-table.i18n';
 
 export interface AfColumn {
   key: string;
@@ -67,9 +69,12 @@ export interface AfSortState {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
   templateUrl: './data-table.component.html',
-  styleUrl: './data-table.component.css'
+  styleUrl: './data-table.component.css',
 })
 export class AfDataTableComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_DATA_TABLE_I18N);
+
   data = input<AfDataRow[]>([]);
   columns = input<AfColumn[]>([]);
   config = input<AfDataTableConfig>({ striped: true, compact: true });
@@ -107,7 +112,7 @@ export class AfDataTableComponent {
   private cellDefsEffect = effect(() => {
     const defs = this.cellDefs();
     this.cellTemplateMap.clear();
-    defs.forEach(def => {
+    defs.forEach((def) => {
       this.cellTemplateMap.set(def.columnKey(), def.templateRef);
     });
   });
@@ -133,7 +138,7 @@ export class AfDataTableComponent {
   sortedData = computed(() => {
     const sort = this.activeSort();
     if (!sort) return [...this.data()];
-    if (!this.columns().some(column => column.key === sort.key)) return [...this.data()];
+    if (!this.columns().some((column) => column.key === sort.key)) return [...this.data()];
     const sorted = [...this.data()];
     sorted.sort((a, b) => this.compareValues(a?.[sort.key], b?.[sort.key], sort.direction));
     return sorted;
@@ -194,7 +199,7 @@ export class AfDataTableComponent {
 
   toggleAll(checked: boolean): void {
     if (checked) {
-      this.data().forEach(row => this.selectedRowIds.add(this.getRowId(row)));
+      this.data().forEach((row) => this.selectedRowIds.add(this.getRowId(row)));
     } else {
       this.selectedRowIds.clear();
     }
@@ -209,7 +214,7 @@ export class AfDataTableComponent {
   private updateSelectionState(): void {
     const data = this.data();
     const hasData = data.length > 0;
-    const selectedCount = data.filter(row => this.selectedRowIds.has(this.getRowId(row))).length;
+    const selectedCount = data.filter((row) => this.selectedRowIds.has(this.getRowId(row))).length;
     this.allSelected = hasData && selectedCount === data.length;
     this.someSelected = hasData && selectedCount > 0 && selectedCount < data.length;
   }
@@ -226,7 +231,7 @@ export class AfDataTableComponent {
   }
 
   private getSelectedRows(): AfDataRow[] {
-    return this.data().filter(row => this.selectedRowIds.has(this.getRowId(row)));
+    return this.data().filter((row) => this.selectedRowIds.has(this.getRowId(row)));
   }
 
   private syncSelectionWithData(): void {
@@ -234,8 +239,8 @@ export class AfDataTableComponent {
       this.selectedRowIds.clear();
       return;
     }
-    const validIds = new Set(this.data().map(row => this.getRowId(row)));
-    this.selectedRowIds.forEach(id => {
+    const validIds = new Set(this.data().map((row) => this.getRowId(row)));
+    this.selectedRowIds.forEach((id) => {
       if (!validIds.has(id)) {
         this.selectedRowIds.delete(id);
       }
@@ -255,6 +260,9 @@ export class AfDataTableComponent {
       return (a.getTime() - b.getTime()) * sortFactor;
     }
 
-    return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }) * sortFactor;
+    return (
+      String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }) *
+      sortFactor
+    );
   }
 }

@@ -7,7 +7,9 @@ import {
   signal,
   computed,
   effect,
+  inject,
 } from '@angular/core';
+import { AF_BANNER_I18N } from './banner.i18n';
 
 /** Semantic variants controlling colors and ARIA behavior */
 export type AfBannerVariant = 'info' | 'warning' | 'danger' | 'success' | 'neutral';
@@ -47,7 +49,8 @@ export type AfBannerPosition = 'inline' | 'fixed-top' | 'fixed-bottom' | 'sticky
       [class]="hostClasses()"
       [attr.data-variant]="variant()"
       [attr.data-state]="state()"
-      [attr.role]="ariaRole()">
+      [attr.role]="ariaRole()"
+    >
       <div class="ct-banner__icon">
         <ng-content select="[icon]" />
       </div>
@@ -68,8 +71,13 @@ export type AfBannerPosition = 'inline' | 'fixed-top' | 'fixed-bottom' | 'sticky
           class="ct-banner__close"
           type="button"
           [attr.aria-label]="closeAriaLabel()"
-          (click)="dismiss()">
-          <span class="ct-icon ct-icon--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+          (click)="dismiss()"
+        >
+          <span class="ct-icon ct-icon--sm" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" /></svg
+          ></span>
         </button>
       }
     </div>
@@ -83,6 +91,9 @@ export type AfBannerPosition = 'inline' | 'fixed-top' | 'fixed-bottom' | 'sticky
   ],
 })
 export class AfBannerComponent implements OnDestroy {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_BANNER_I18N);
+
   /** Semantic variant controlling colors and ARIA role */
   variant = input<AfBannerVariant>('info');
 
@@ -105,7 +116,7 @@ export class AfBannerComponent implements OnDestroy {
   autoClose = input(0);
 
   /** Aria label for the close button */
-  closeAriaLabel = input('Close banner');
+  closeAriaLabel = input(this.i18n.close);
 
   /** Emits when the banner is dismissed (by user or auto-close) */
   dismissed = output<void>();

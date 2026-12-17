@@ -75,6 +75,8 @@ export type AfInputType = 'text' | 'email' | 'password' | 'number' | 'search' | 
             [required]="required()"
             [attr.aria-invalid]="error() ? true : null"
             [attr.aria-describedby]="ariaDescribedBy()"
+            [attr.autocomplete]="autocomplete()"
+            [attr.name]="name()"
             [class]="inputClasses()"
             [value]="value()"
             (input)="onInput($event)"
@@ -95,6 +97,8 @@ export type AfInputType = 'text' | 'email' | 'password' | 'number' | 'search' | 
           [required]="required()"
           [attr.aria-invalid]="error() ? true : null"
           [attr.aria-describedby]="ariaDescribedBy()"
+          [attr.autocomplete]="autocomplete()"
+          [attr.name]="name()"
           [class]="inputClasses()"
           [value]="value()"
           (input)="onInput($event)"
@@ -147,6 +151,12 @@ export class AfInputComponent implements ControlValueAccessor {
 
   /** Unique input ID. */
   inputId = input(`af-input-${AfInputComponent.nextId++}`);
+
+  /** Native `autocomplete` hint (e.g. `email`, `current-password`, `postal-code`, `off`). */
+  autocomplete = input<string | null>(null);
+
+  /** Native `name` attribute (helps password managers and form autofill). */
+  name = input<string | null>(null);
 
   /** @docs-private — internal form value managed by CVA. */
   readonly value = signal('');

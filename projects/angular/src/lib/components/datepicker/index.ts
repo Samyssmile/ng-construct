@@ -5,3 +5,4 @@ export type {
   AfDatepickerValueFormat,
   AfDateRange,
 } from './datepicker.component';
+export * from './datepicker.i18n';

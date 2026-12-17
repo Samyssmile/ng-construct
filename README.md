@@ -48,7 +48,7 @@ Add the Construct global styles to your `styles.css`:
 @import '@neuravision/construct/components/components.css';
 ```
 
-**Requirements:** Angular `21.1+` or `22.x` · `@neuravision/construct` `^2.0.0`
+**Requirements:** Angular `21.1+` or `22.x` · `@neuravision/construct` `^2.4.0`
 
 ## 🚀 Usage
 
@@ -70,6 +70,20 @@ export class LoginComponent {
   email = '';
   onSubmit() { /* ... */ }
 }
+```
+
+## German component labels
+
+The German preset includes navigation, validation and screen reader messages. Import the preset
+only in applications that use it.
+
+```typescript
+import { provideConstructI18n } from '@neuravision/ng-construct';
+import { AF_I18N_DE } from '@neuravision/ng-construct/i18n/de';
+
+export const appConfig = {
+  providers: [provideConstructI18n(AF_I18N_DE)],
+};
 ```
 
 ## 🎨 Theming
@@ -172,3 +186,13 @@ Contributions are welcome! See the [Contributing Guide](CONTRIBUTING.md) and
 ## 📄 License
 
 [MIT](LICENSE) © Construct contributors
+
+### Duration input
+
+`AfDurationInputComponent` accepts `1:30`, `1,5`, `1.5`, `1h30` and `90m`. Bare numbers are hours. Its form value is integer minutes (or `null`), with a default range of 1–1440. The interpretation is linked with `aria-describedby`, not announced on every keystroke. Invalid input clears the form value and makes the control invalid. `AF_DURATION_INPUT_I18N` customizes messages; the German preset includes them.
+
+```html
+<af-duration-input label="Duration" [formControl]="minutes" />
+```
+
+Use it in a normal form: Enter submits through the browser's form semantics. `min`, `max`, `error`, `inputId`, `ariaLabel`, `placeholder`, and disabled form state are supported.

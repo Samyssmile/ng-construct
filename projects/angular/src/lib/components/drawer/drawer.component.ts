@@ -9,8 +9,10 @@ import {
   effect,
   viewChild,
   ElementRef,
+  inject,
 } from '@angular/core';
 import { FocusTrap } from '../../utils/focus-trap';
+import { AF_DRAWER_I18N } from './drawer.i18n';
 
 export type AfDrawerPosition = 'right' | 'left' | 'top' | 'bottom';
 export type AfDrawerSize = 'sm' | 'md' | 'lg' | 'full';
@@ -48,12 +50,9 @@ export type AfDrawerSize = 'sm' | 'md' | 'lg' | 'full';
       [attr.aria-modal]="open() ? 'true' : null"
       [attr.aria-label]="ariaLabel() || null"
       [attr.aria-labelledby]="!ariaLabel() ? titleId : null"
-      (click)="onBackdropClick($event)">
-      <div
-        #panel
-        class="ct-drawer__panel"
-        tabindex="-1"
-        (click)="$event.stopPropagation()">
+      (click)="onBackdropClick($event)"
+    >
+      <div #panel class="ct-drawer__panel" tabindex="-1" (click)="$event.stopPropagation()">
         <div class="ct-drawer__header">
           <ng-content select="[header]"></ng-content>
           @if (showCloseButton()) {
@@ -61,8 +60,13 @@ export type AfDrawerSize = 'sm' | 'md' | 'lg' | 'full';
               class="ct-button ct-button--ghost ct-button--icon ct-button--sm"
               type="button"
               [attr.aria-label]="closeButtonAriaLabel()"
-              (click)="close()">
-              <span class="ct-icon ct-icon--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+              (click)="close()"
+            >
+              <span class="ct-icon ct-icon--sm" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" /></svg
+              ></span>
             </button>
           }
         </div>
@@ -85,6 +89,9 @@ export type AfDrawerSize = 'sm' | 'md' | 'lg' | 'full';
   ],
 })
 export class AfDrawerComponent implements OnDestroy {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_DRAWER_I18N);
+
   private static nextId = 0;
   private focusTrap = new FocusTrap();
 
@@ -107,7 +114,7 @@ export class AfDrawerComponent implements OnDestroy {
   closeOnBackdropClick = input(true);
 
   /** Aria label for the close button */
-  closeButtonAriaLabel = input('Close drawer');
+  closeButtonAriaLabel = input(this.i18n.close);
 
   /** Emits when the drawer requests to be closed */
   closed = output<void>();

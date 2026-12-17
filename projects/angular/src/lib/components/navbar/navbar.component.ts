@@ -15,18 +15,13 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AF_NAVBAR_I18N } from './navbar.i18n';
 
 let nextId = 0;
 
 export type AfNavbarSize = 'sm' | 'md' | 'lg';
 export type AfNavbarVariant =
-  | 'default'
-  | 'sticky'
-  | 'fixed'
-  | 'elevated'
-  | 'transparent'
-  | 'dark'
-  | 'bordered';
+  'default' | 'sticky' | 'fixed' | 'elevated' | 'transparent' | 'dark' | 'bordered';
 
 /**
  * Individual navigation item used within af-navbar or af-toolbar.
@@ -59,7 +54,8 @@ export type AfNavbarVariant =
           role="menuitem"
           [attr.aria-disabled]="disabled() || null"
           [attr.tabindex]="rovingTabindex()"
-          (click)="onClick($event)">
+          (click)="onClick($event)"
+        >
           <ng-container [ngTemplateOutlet]="contentTpl" />
         </a>
       } @else if (href()) {
@@ -72,7 +68,8 @@ export type AfNavbarVariant =
           [attr.aria-current]="active() ? 'page' : null"
           [attr.aria-disabled]="disabled() || null"
           [attr.tabindex]="rovingTabindex()"
-          (click)="onClick($event)">
+          (click)="onClick($event)"
+        >
           <ng-container [ngTemplateOutlet]="contentTpl" />
         </a>
       } @else {
@@ -85,7 +82,8 @@ export type AfNavbarVariant =
           [attr.aria-current]="active() ? 'page' : null"
           [attr.aria-disabled]="disabled() || null"
           [attr.tabindex]="rovingTabindex()"
-          (click)="onClick($event)">
+          (click)="onClick($event)"
+        >
           <ng-container [ngTemplateOutlet]="contentTpl" />
         </button>
       }
@@ -169,9 +167,10 @@ export class AfNavItemComponent {
         class="ct-navbar__toggle"
         type="button"
         [attr.aria-expanded]="mobileMenuOpen()"
-        [attr.aria-label]="mobileMenuOpen() ? 'Close menu' : 'Open menu'"
+        [attr.aria-label]="mobileMenuOpen() ? i18n.closeMenu : i18n.openMenu"
         [attr.aria-controls]="mobileMenuId"
-        (click)="toggleMobileMenu()">
+        (click)="toggleMobileMenu()"
+      >
         <span class="ct-navbar__toggle-icon">
           <span></span>
           <span></span>
@@ -196,7 +195,8 @@ export class AfNavItemComponent {
         [attr.id]="mobileMenuId"
         [attr.data-state]="mobileMenuOpen() ? 'open' : 'closed'"
         role="menu"
-        aria-label="Mobile navigation">
+        aria-label="Mobile navigation"
+      >
         @for (item of items(); track item) {
           @if (item.routerLink(); as rl) {
             <a
@@ -207,7 +207,8 @@ export class AfNavItemComponent {
               role="menuitem"
               [attr.aria-disabled]="item.disabled() || null"
               [attr.tabindex]="mobileMenuOpen() ? 0 : -1"
-              (click)="onMobileItemClick($event, item)">
+              (click)="onMobileItemClick($event, item)"
+            >
               {{ item.label() }}
             </a>
           } @else if (item.href()) {
@@ -219,7 +220,8 @@ export class AfNavItemComponent {
               [attr.aria-current]="item.active() ? 'page' : null"
               [attr.aria-disabled]="item.disabled() || null"
               [attr.tabindex]="mobileMenuOpen() ? 0 : -1"
-              (click)="onMobileItemClick($event, item)">
+              (click)="onMobileItemClick($event, item)"
+            >
               {{ item.label() }}
             </a>
           } @else {
@@ -231,7 +233,8 @@ export class AfNavItemComponent {
               [attr.aria-current]="item.active() ? 'page' : null"
               [attr.aria-disabled]="item.disabled() || null"
               [attr.tabindex]="mobileMenuOpen() ? 0 : -1"
-              (click)="onMobileItemClick($event, item)">
+              (click)="onMobileItemClick($event, item)"
+            >
               {{ item.label() }}
             </button>
           }
@@ -248,6 +251,9 @@ export class AfNavItemComponent {
   ],
 })
 export class AfNavbarComponent {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_NAVBAR_I18N);
+
   private componentId = nextId++;
   private hostEl = inject(ElementRef);
 
@@ -261,7 +267,7 @@ export class AfNavbarComponent {
   center = input(false, { transform: booleanAttribute });
 
   /** Accessible label for the navigation landmark. */
-  ariaLabel = input('Main navigation');
+  ariaLabel = input(this.i18n.navigation);
 
   /** Projected nav item children. */
   items = contentChildren(AfNavItemComponent);
@@ -369,10 +375,7 @@ export class AfNavbarComponent {
       return;
     }
 
-    if (
-      target.getAttribute('role') === 'menuitem' &&
-      target.closest('[role="menubar"]')
-    ) {
+    if (target.getAttribute('role') === 'menuitem' && target.closest('[role="menubar"]')) {
       this.handleDesktopKeydown(event);
     }
   }
@@ -394,8 +397,7 @@ export class AfNavbarComponent {
       }
       case 'ArrowLeft': {
         event.preventDefault();
-        const prev =
-          (currentIndex - 1 + enabledItems.length) % enabledItems.length;
+        const prev = (currentIndex - 1 + enabledItems.length) % enabledItems.length;
         this.focusedIndex.set(prev);
         enabledItems[prev].focusLink();
         break;
@@ -415,10 +417,7 @@ export class AfNavbarComponent {
     }
   }
 
-  private handleMobileKeydown(
-    event: KeyboardEvent,
-    target: HTMLElement,
-  ): void {
+  private handleMobileKeydown(event: KeyboardEvent, target: HTMLElement): void {
     const links = this.mobileLinks();
     const enabledIndices = this.items()
       .map((item, i) => ({ item, i }))
@@ -427,27 +426,21 @@ export class AfNavbarComponent {
 
     if (enabledIndices.length === 0) return;
 
-    const currentIdx = links.findIndex(
-      (ref) => ref.nativeElement === target,
-    );
+    const currentIdx = links.findIndex((ref) => ref.nativeElement === target);
     const enabledPosition = enabledIndices.indexOf(currentIdx);
     if (enabledPosition === -1) return;
 
     switch (event.key) {
       case 'ArrowDown': {
         event.preventDefault();
-        const next =
-          enabledIndices[(enabledPosition + 1) % enabledIndices.length];
+        const next = enabledIndices[(enabledPosition + 1) % enabledIndices.length];
         links[next].nativeElement.focus();
         break;
       }
       case 'ArrowUp': {
         event.preventDefault();
         const prev =
-          enabledIndices[
-            (enabledPosition - 1 + enabledIndices.length) %
-              enabledIndices.length
-          ];
+          enabledIndices[(enabledPosition - 1 + enabledIndices.length) % enabledIndices.length];
         links[prev].nativeElement.focus();
         break;
       }
@@ -458,9 +451,7 @@ export class AfNavbarComponent {
       }
       case 'End': {
         event.preventDefault();
-        links[
-          enabledIndices[enabledIndices.length - 1]
-        ].nativeElement.focus();
+        links[enabledIndices[enabledIndices.length - 1]].nativeElement.focus();
         break;
       }
     }

@@ -1,5 +1,20 @@
-import { Component, ChangeDetectionStrategy, ElementRef, OnDestroy, AfterViewInit, input, output, signal, computed, effect, viewChild, contentChild } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  ElementRef,
+  OnDestroy,
+  AfterViewInit,
+  input,
+  output,
+  signal,
+  computed,
+  effect,
+  viewChild,
+  contentChild,
+  inject,
+} from '@angular/core';
 import { FocusTrap } from '../../utils/focus-trap';
+import { AF_MODAL_I18N } from './modal.i18n';
 
 /**
  * Modal/Dialog component with accessibility features
@@ -33,21 +48,23 @@ import { FocusTrap } from '../../utils/focus-trap';
         role="dialog"
         [attr.aria-modal]="true"
         [attr.aria-labelledby]="titleId"
-        (click)="onBackdropClick($event)">
-          <div
-            #dialog
-            class="ct-modal__dialog"
-            tabindex="-1"
-            (click)="$event.stopPropagation()">
+        (click)="onBackdropClick($event)"
+      >
+        <div #dialog class="ct-modal__dialog" tabindex="-1" (click)="$event.stopPropagation()">
           <div class="ct-modal__header">
             <h2 [id]="titleId">{{ title() }}</h2>
             @if (showCloseButton()) {
               <button
                 class="ct-button ct-button--ghost ct-button--icon"
                 type="button"
-                aria-label="Close"
-                (click)="close()">
-                <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                [attr.aria-label]="i18n.close"
+                (click)="close()"
+              >
+                <span class="ct-icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" /></svg
+                ></span>
               </button>
             }
           </div>
@@ -62,13 +79,18 @@ import { FocusTrap } from '../../utils/focus-trap';
       </div>
     }
   `,
-  styles: [`
-    :host {
-      display: contents;
-    }
-  `]
+  styles: [
+    `
+      :host {
+        display: contents;
+      }
+    `,
+  ],
 })
 export class AfModalComponent implements OnDestroy, AfterViewInit {
+  /** @docs-private Localized texts. */
+  readonly i18n = inject(AF_MODAL_I18N);
+
   private static nextId = 0;
   private focusTrap = new FocusTrap();
 
@@ -123,7 +145,11 @@ export class AfModalComponent implements OnDestroy, AfterViewInit {
 
   onKeydown(event: KeyboardEvent): void {
     if (!this.open() || event.key !== 'Tab') return;
-    this.focusTrap.handleTab(event, this.dialogRef()?.nativeElement, this.dialogRef()?.nativeElement);
+    this.focusTrap.handleTab(
+      event,
+      this.dialogRef()?.nativeElement,
+      this.dialogRef()?.nativeElement,
+    );
   }
 
   onBackdropClick(event: MouseEvent): void {
