@@ -78,7 +78,7 @@ The demo app uses manual view switching via a `currentView` signal (not Angular 
 
 ## Tooling
 
-- **Angular** 21 / **TypeScript** 5.9 / **Vitest** 4
+- **Angular** 22.3 / **TypeScript** 6.0 / **Vitest** 4
 - **Prettier** configured in `package.json` (100 char width, single quotes, angular HTML parser)
 - **ng-packagr** for library builds
 - **npm** 11.7 (pinned via `packageManager` field)

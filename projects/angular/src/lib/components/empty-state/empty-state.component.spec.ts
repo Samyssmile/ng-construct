@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   AfEmptyStateComponent,
   AfEmptyStateSize,
@@ -8,6 +8,7 @@ import {
 
 @Component({
   imports: [AfEmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-empty-state
       [size]="size()"

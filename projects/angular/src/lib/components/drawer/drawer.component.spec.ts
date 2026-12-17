@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AfDrawerComponent } from './drawer.component';
 
 @Component({
   imports: [AfDrawerComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button #trigger (click)="open.set(true)">Open</button>
     <af-drawer

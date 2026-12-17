@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { AfSliderComponent } from './slider.component';
 
@@ -238,6 +238,7 @@ describe('AfSliderComponent', () => {
 
 @Component({
   template: `<af-slider [formControl]="control" label="Test Slider" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSliderComponent, ReactiveFormsModule],
 })
 class TestHostComponent {

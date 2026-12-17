@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AfChipComponent, AfChipVariant, AfChipAppearance, AfChipSize } from './chip.component';
 
 @Component({
   imports: [AfChipComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-chip
       [variant]="variant()"

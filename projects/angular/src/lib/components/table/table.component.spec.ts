@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   AfTableComponent,
@@ -24,6 +24,7 @@ const TABLE_IMPORTS = [
 
 @Component({
   imports: TABLE_IMPORTS,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-table
       [variant]="variant()"
@@ -59,6 +60,7 @@ class TestHostComponent {
 
 @Component({
   imports: [AfTableComponent, AfTableBodyComponent, AfTableRowComponent, AfTableCellComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-table>
       <af-table-body>
@@ -75,6 +77,7 @@ class CellTypeHostComponent {}
 
 @Component({
   imports: [AfTableComponent, AfTableHeaderComponent, AfTableRowComponent, AfTableHeaderCellComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-table>
       <af-table-header>

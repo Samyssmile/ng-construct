@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AfAccordionComponent, AfAccordionItemComponent } from './accordion.component';
 import { checkA11y } from '../../testing/axe-helper';
@@ -9,6 +9,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfAccordionComponent, AfAccordionItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-accordion [multi]="multi()" [bordered]="bordered()">
       <af-accordion-item heading="Section 1">Content 1</af-accordion-item>
@@ -24,6 +25,7 @@ class TestHostComponent {
 
 @Component({
   imports: [AfAccordionComponent, AfAccordionItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-accordion [multi]="false">
       <af-accordion-item heading="A" [expanded]="true">Content A</af-accordion-item>

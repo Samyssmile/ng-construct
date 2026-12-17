@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   AfNavbarComponent,
@@ -13,6 +13,7 @@ import {
 
 @Component({
   imports: [AfNavbarComponent, AfNavItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-navbar
       [size]="size()"
@@ -36,6 +37,7 @@ class TestHostComponent {
 
 @Component({
   imports: [AfNavbarComponent, AfNavItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-navbar>
       <af-nav-item label="Click Me" (clicked)="onClicked($event)" />

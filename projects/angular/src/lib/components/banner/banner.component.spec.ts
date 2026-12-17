@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   AfBannerComponent,
   AfBannerVariant,
@@ -9,6 +9,7 @@ import {
 
 @Component({
   imports: [AfBannerComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-banner
       [variant]="variant()"

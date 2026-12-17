@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AfSparklineComponent } from './sparkline.component';
 import { AfSparklineHarness } from './sparkline.harness';
@@ -7,6 +7,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfSparklineComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-sparkline
       [ariaLabel]="ariaLabel()"

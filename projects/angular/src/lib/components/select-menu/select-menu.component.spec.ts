@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { AfSelectMenuComponent, AfSelectMenuOption } from './select-menu.component';
 import { AriaLiveAnnouncer } from '../../utils/aria-live-announcer';
@@ -641,6 +641,7 @@ describe('AfSelectMenuComponent', () => {
       label="Fruit"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectMenuComponent, ReactiveFormsModule],
 })
 class TestHostComponent {
@@ -931,6 +932,7 @@ describe('i18n customization', () => {
       error="Required field"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectMenuComponent, ReactiveFormsModule],
 })
 class ErrorTestHostComponent {
@@ -947,6 +949,7 @@ class ErrorTestHostComponent {
       [multiple]="true"
       placeholder="Pick fruits" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectMenuComponent, ReactiveFormsModule],
 })
 class MultiTestHostComponent {
@@ -961,6 +964,7 @@ class MultiTestHostComponent {
       [formControl]="control"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectMenuComponent, ReactiveFormsModule],
 })
 class NoLabelTestHostComponent {

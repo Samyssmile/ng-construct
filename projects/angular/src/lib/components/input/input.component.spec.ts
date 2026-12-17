@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { AfInputComponent, AfInputType } from './input.component';
 import { AfInputHarness } from './input.harness';
@@ -8,6 +8,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfInputComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-input
       [label]="label()"
@@ -424,6 +425,7 @@ describe('AfInputComponent', () => {
 
 @Component({
   imports: [AfInputComponent, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<af-input [formControl]="ctrl" label="Reactive" inputId="reactive-input" />`,
 })
 class ReactiveHost {
@@ -478,6 +480,7 @@ describe('AfInputComponent — Reactive Forms', () => {
 
 @Component({
   imports: [AfInputComponent, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<af-input [(ngModel)]="value" label="NgModel" inputId="ngmodel-input" />`,
 })
 class NgModelHost {
@@ -516,6 +519,7 @@ describe('AfInputComponent — ngModel', () => {
 
 @Component({
   imports: [AfInputComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<af-input label="Name" required inputId="i18n-input" />`,
 })
 class I18nHost {}

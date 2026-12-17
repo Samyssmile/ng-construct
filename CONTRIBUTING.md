@@ -9,10 +9,15 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). By particip
 
 ## Getting Started
 
+The workspace uses Angular 22.3, TypeScript 6.0 and npm 11.7.0. Use a
+[compatible Node.js version](https://angular.dev/reference/versions), such as
+Node 22.22.3 or later in the 22.x series used by CI.
+
 ```bash
 git clone https://github.com/Samyssmile/ng-construct.git
 cd ng-construct
-npm install
+npm ci
+npm run build:angular
 npm start          # demo app at http://localhost:4200
 ```
 
@@ -49,7 +54,8 @@ and ARIA attributes included. This builds on Construct's accessibility guarantee
 ## Testing
 
 ```bash
-ng test            # Vitest (vitest/globals — no manual describe/it/expect imports)
+npx ng test angular --watch=false
+npm run build:demo
 ```
 
 Please add or update tests for the component you change.

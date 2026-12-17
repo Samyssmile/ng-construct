@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   AfListComponent,
@@ -13,6 +13,7 @@ import {
 
 @Component({
   imports: [AfListComponent, AfListItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-list
       [variant]="variant()"
@@ -44,6 +45,7 @@ class TestHostComponent {
 
 @Component({
   imports: [AfListComponent, AfListItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-list>
       <af-list-item [interactive]="true" (clicked)="onClicked($event)">

@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AfButtonComponent, AfButtonVariant, AfButtonSize, AfButtonType } from './button.component';
 import { AfButtonHarness } from './button.harness';
 
 @Component({
   imports: [AfButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-button
       [variant]="variant()"

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AfSelectComponent, AfSelectOption } from './select.component';
 import { AF_SELECT_I18N } from './select.i18n';
@@ -427,6 +427,7 @@ describe('AfSelectComponent', () => {
       label="Role"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectComponent, ReactiveFormsModule],
 })
 class SelectReactiveHostComponent {
@@ -492,6 +493,7 @@ describe('AfSelectComponent with Reactive Forms', () => {
       label="Role"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectComponent, FormsModule],
 })
 class NgModelHostComponent {
@@ -755,6 +757,7 @@ describe('Screen-reader announcements', () => {
       error="Required field"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectComponent, ReactiveFormsModule],
 })
 class AxeErrorHostComponent {
@@ -771,6 +774,7 @@ class AxeErrorHostComponent {
       hint="Choose your primary role"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectComponent, ReactiveFormsModule],
 })
 class AxeHintHostComponent {
@@ -787,6 +791,7 @@ class AxeHintHostComponent {
       [required]="true"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectComponent, ReactiveFormsModule],
 })
 class AxeRequiredHostComponent {
@@ -801,6 +806,7 @@ class AxeRequiredHostComponent {
       [formControl]="control"
       placeholder="Pick one" />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfSelectComponent, ReactiveFormsModule],
 })
 class AxeNoLabelHostComponent {

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AfDonutChartComponent } from './donut-chart.component';
 import { AfDonutChartHarness } from './donut-chart.harness';
@@ -8,6 +8,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfDonutChartComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-donut-chart
       [ariaLabel]="ariaLabel()"

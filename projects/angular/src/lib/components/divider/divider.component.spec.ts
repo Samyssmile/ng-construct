@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AfDividerComponent } from './divider.component';
 
 describe('AfDividerComponent', () => {
@@ -157,6 +157,7 @@ describe('AfDividerComponent', () => {
 
 @Component({
   template: `<af-divider [orientation]="orientation()" [label]="label()" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AfDividerComponent],
 })
 class TestHostComponent {

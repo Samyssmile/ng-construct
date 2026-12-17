@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   AVATAR_SEED_PALETTE_SIZE,
   AfAvatarComponent,
@@ -9,6 +9,7 @@ import {
 
 @Component({
   imports: [AfAvatarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-avatar
       [src]="src()"

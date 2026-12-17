@@ -1,11 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AfBadgeComponent, AfBadgeVariant } from './badge.component';
 import { AfBadgeHarness } from './badge.harness';
 import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfBadgeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-badge
       [variant]="variant()"

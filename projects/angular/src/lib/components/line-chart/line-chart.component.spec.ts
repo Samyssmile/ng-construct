@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AfLineChartComponent } from './line-chart.component';
 import { AfLineChartHarness } from './line-chart.harness';
@@ -8,6 +8,7 @@ import { checkA11y } from '../../testing/axe-helper';
 
 @Component({
   imports: [AfLineChartComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <af-line-chart
       [ariaLabel]="ariaLabel()"
