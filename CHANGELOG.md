@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its explicit OnPush strategy, partial compilation and Angular 21.1 / 22 peer ranges.
 - The Angular CLI library builder now packages the public entry point in
   `projects/angular/src/public-api.ts` and writes the package to `dist/angular`.
+- The Angular test runner now uses Vitest 5.1.
 
 ## [0.13.1] - 2026-11-03
 
